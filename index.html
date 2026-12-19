@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Налоговый режим 2027 - Гайд и Калькулятор</title>
+    <style>
+        :root {
+            --bg-primary: #F5F1E8;
+            --bg-secondary: #FFFFFF;
+            --bg-card: #FDFCF9;
+            --text-primary: #2C2416;
+            --text-secondary: #5A5347;
+            --accent: #C9A86A;
+            --accent-light: #E8D7B5;
+            --success: #8B9E7A;
+            --warning: #D4A574;
+            --danger: #C67B5C;
+            --border: #E5DFD0;
+            --shadow: rgba(44, 36, 22, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            font-size: 16px;
+        }
+
+        /* Навигация между страницами */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== ГЛАВНАЯ СТРАНИЦА (ОТКРЫТКА) ===== */
+        .welcome-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            box-shadow: 0 8px 40px var(--shadow);
+            overflow: hidden;
+            padding: 60px 40px;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-header {
+            margin-bottom: 50px;
+        }
+
+        .welcome-header .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .welcome-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .welcome-header .subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .welcome-header .deadline {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFF4D6 100%);
+            border: 2px solid var(--warning);
+            border-radius: 12px;
+            padding: 12px 24px;
+            margin-top: 20px;
+            font-weight: 600;
+            color: #8B6914;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 30px 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .nav-button:hover {
+            border-color: var(--accent);
+            box-shadow: 0 6px 25px var(--shadow);
+            transform: translateY(-3px);
+        }
+
+        .nav-button .icon {
+            font-size: 48px;
+            flex-shrink: 0;
+        }
+
+        .nav-button .text {
+            flex: 1;
+        }
+
+        .nav-button .title {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+
+        .nav-button .desc {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ===== КНОПКА НАЗАД ===== */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: var(--accent-light);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        /* ===== ОБЩИЕ СТИЛИ ДЛЯ СТРАНИЦ ===== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+            overflow: hidden;
+            padding: 60px 20px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border-radius: 15px;
+            margin: 0 20px 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .content-section {
+            padding: 20px 30px;
+        }
+
+        /* ===== СТИЛИ ДЛЯ КАЛЬКУЛЯТОРА ===== */
+        #calculator .container {
+            padding: 20px;
+        }
+
+        #calculator .input-group {
+            margin-bottom: 20px;
+        }
+
+        #calculator .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        #calculator .input-group input,
+        #calculator .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        #calculator .input-group input:focus,
+        #calculator .input-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        #calculator .input-hint {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        #calculator .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #calculator .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        #calculator .results {
+            display: none;
+            margin-top: 30px;
+        }
+
+        #calculator .results.show {
+            display: block;
+        }
+
+        #calculator .result-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        #calculator .result-card:hover {
+            transform: translateX(5px);
+        }
+
+        #calculator .result-card.best {
+            background: #e8f5e9;
+            border-left-color: var(--success);
+        }
+
+        #calculator .result-card.best .result-title::after {
+            content: " ⭐ ЛУЧШИЙ";
+            color: var(--success);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        #calculator .result-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        #calculator .result-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        #calculator .result-item {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        #calculator .result-item strong {
+            color: var(--accent);
+        }
+
+        #calculator .result-total {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-top: 15px;
+        }
+
+        #calculator .result-savings {
+            color: var(--success);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #calculator .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .welcome-container { padding: 40px 20px; }
+            .welcome-header h1 { font-size: 32px; }
+            .welcome-header .icon { font-size: 60px; }
+            .nav-button { padding: 20px 24px; }
+            .nav-button .icon { font-size: 36px; }
+            .nav-button .title { font-size: 18px; }
+            .back-button { top: 10px; left: 10px; padding: 10px 18px; font-size: 14px; }
+            .container { padding: 60px 15px 15px; }
+            .page-header h1 { font-size: 24px; }
+            #calculator .result-details { grid-template-columns: 1fr; }
+        }
+    
+/* Стили из гайда */
+#guide 
+        :root {
+            --bg-primary: #F5F1E8;
+            --bg-secondary: #EDE7DC;
+            --bg-card: #FDFCF9;
+            --accent: #C9A86A;
+            --accent-dark: #A88C52;
+            --text-primary: #3E3528;
+            --text-secondary: #6B5D4F;
+            --success: #8B9E7A;
+            --warning: #D4A574;
+            --danger: #C67B5C;
+            --info: #7B9AB8;
+            --border: #DDD5C7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(62, 53, 40, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .deadline {
+            background: var(--danger);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(198, 123, 92, 0.3);
+        }
+
+        .section {
+            margin: 40px 0;
+        }
+
+        h2 {
+            color: var(--accent-dark);
+            font-size: 2em;
+            margin: 30px 0 20px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: var(--text-primary);
+            font-size: 1.5em;
+            margin: 25px 0 15px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid var(--accent);
+        }
+
+        .regime-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .regime-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(201, 168, 106, 0.2);
+        }
+
+        .regime-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .regime-icon {
+            font-size: 3em;
+            margin-right: 20px;
+        }
+
+        .regime-title {
+            flex: 1;
+        }
+
+        .regime-rate {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .pros, .cons {
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .pros {
+            background: rgba(139, 158, 122, 0.1);
+            border-left: 4px solid var(--success);
+        }
+
+        .cons {
+            background: rgba(198, 123, 92, 0.1);
+            border-left: 4px solid var(--danger);
+        }
+
+        .pros h4, .cons h4 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .pros li::before {
+            content: "✅ ";
+        }
+
+        .cons li::before {
+            content: "❌ ";
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin: 10px 0;
+            padding-left: 10px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 25px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(62, 53, 40, 0.1);
+        }
+
+        .comparison-table th {
+            background: var(--accent);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background: var(--bg-secondary);
+        }
+
+        .alert {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid;
+        }
+
+        .alert-warning {
+            background: rgba(212, 165, 116, 0.15);
+            border-color: var(--warning);
+            color: var(--text-primary);
+        }
+
+        .alert-danger {
+            background: rgba(198, 123, 92, 0.15);
+            border-color: var(--danger);
+            color: var(--text-primary);
+        }
+
+        .alert-info {
+            background: rgba(123, 154, 184, 0.15);
+            border-color: var(--info);
+            color: var(--text-primary);
+        }
+
+        .alert-success {
+            background: rgba(139, 158, 122, 0.15);
+            border-color: var(--success);
+            color: var(--text-primary);
+        }
+
+        .flowchart {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .flow-step {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+
+        .flow-step::after {
+            content: "↓";
+            display: block;
+            text-align: center;
+            font-size: 2em;
+            color: var(--accent);
+            margin: 10px 0 -10px;
+        }
+
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        .threshold-chart {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .threshold-bar {
+            height: 60px;
+            background: linear-gradient(90deg,
+                var(--success) 0%,
+                var(--success) 30%,
+                var(--warning) 30%,
+                var(--warning) 75%,
+                var(--danger) 75%,
+                var(--danger) 100%);
+            border-radius: 10px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .threshold-label {
+            position: absolute;
+            top: -25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .threshold-value {
+            position: absolute;
+            bottom: -25px;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        .number-highlight {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+            margin: 15px 0;
+        }
+
+        .toc {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .toc h3 {
+            color: var(--accent-dark);
+            margin-bottom: 15px;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            padding: 8px 0;
+        }
+
+        .toc a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: var(--accent);
+        }
+
+        .checklist {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            padding: 12px;
+            margin: 10px 0;
+            background: var(--bg-card);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: var(--accent-dark);
+            margin-bottom: 10px;
+        }
+
+        .stat-box {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            .regime-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .regime-icon {
+                margin: 0 0 15px 0;
+            }
+        }
+
+        code {
+            background: rgba(201, 168, 106, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .formula-box {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid var(--info);
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+        }
+    
+</style>
+</head>
+<body>
+    <!-- ========== ГЛАВНАЯ СТРАНИЦА (ОТКРЫТКА) ========== -->
+    <div id="home" class="page active">
+        <div class="welcome-container">
+            <div class="welcome-header">
+                <span class="icon">🎯</span>
+                <h1>Налоговый режим 2027</h1>
+                <p class="subtitle">Полный гайд и калькулятор для выбора</p>
+                <div class="deadline">
+                    ⚠️ Выбрать до 31 декабря 2026!
+                </div>
+            </div>
+
+            <div class="buttons-grid">
+                <button onclick="showPage('instruction')" class="nav-button">
+                    <div class="icon">📋</div>
+                    <div class="text">
+                        <div class="title">Инструкция</div>
+                        <div class="desc">Начните с неё! Как пользоваться материалами</div>
+                    </div>
+                </button>
+
+                <button onclick="showPage('guide')" class="nav-button">
+                    <div class="icon">📖</div>
+                    <div class="text">
+                        <div class="title">Краткий гайд</div>
+                        <div class="desc">Основная информация о налоговых режимах 2027</div>
+                    </div>
+                </button>
+
+                <button onclick="showPage('calculator')" class="nav-button">
+                    <div class="icon">🧮</div>
+                    <div class="text">
+                        <div class="title">Калькулятор налогов</div>
+                        <div class="desc">Рассчитайте свою налоговую нагрузку и найдите оптимальный режим</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== СТРАНИЦА ИНСТРУКЦИИ ========== -->
+    <div id="instruction" class="page">
+        <button onclick="showPage('home')" class="back-button">← Назад на главную</button>
+
+        <div class="container">
+            <div class="page-header">
+                <h1>📋 Как пользоваться</h1>
+                <p>Простая инструкция в 3 шага</p>
+            </div>
+
+            <div class="content-section">
+                <!-- Краткая инструкция будет здесь -->
+                
+<h2 style="color: var(--accent); margin-bottom: 20px;">Три простых шага:</h2>
+
+<div style="background: var(--bg-card); padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 5px solid var(--accent);">
+    <h3 style="color: var(--text-primary); margin-bottom: 15px;">1️⃣ Изучите краткий гайд</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8;">
+        Узнайте о доступных налоговых режимах, их условиях и лимитах.
+    </p>
+</div>
+
+<div style="background: var(--bg-card); padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 5px solid var(--accent);">
+    <h3 style="color: var(--text-primary); margin-bottom: 15px;">2️⃣ Используйте калькулятор</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8;">
+        Введите данные о вашем бизнесе и рассчитайте налоговую нагрузку для каждого режима.
+        Калькулятор покажет оптимальный вариант!
+    </p>
+</div>
+
+<div style="background: var(--bg-card); padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 5px solid var(--accent);">
+    <h3 style="color: var(--text-primary); margin-bottom: 15px;">3️⃣ Подайте уведомление</h3>
+    <p style="color: var(--text-secondary); line-height: 1.8;">
+        После выбора режима подайте уведомление в налоговую <strong style="color: var(--danger);">до 31 декабря 2026 года!</strong>
+    </p>
+</div>
+
+<div style="background: linear-gradient(135deg, #FFF9E6 0%, #FFF4D6 100%); border: 2px solid var(--warning); border-radius: 12px; padding: 20px; margin-top: 30px;">
+    <p style="color: #8B6914; font-weight: 600; text-align: center; font-size: 18px;">
+        ⚠️ Выбор налогового режима на 2027 год нужно сделать до 31 декабря 2026!
+    </p>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== СТРАНИЦА ГАЙДА ========== -->
+    <div id="guide" class="page">
+        <button onclick="showPage('home')" class="back-button">← Назад на главную</button>
+
+        <div class="container">
+            <div class="page-header">
+                <h1>📖 Краткий гайд</h1>
+                <p>Основные налоговые режимы 2027</p>
+            </div>
+
+            <div class="content-section">
+                <!-- Краткий гайд будет здесь -->
+                <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📊 НАЛОГОВЫЙ РЕЖИМ НА 2027</h1>
+            <p style="font-size: 1.3em; margin-top: 10px;">Полный гайд по выбору оптимальной системы налогообложения</p>
+        </div>
+
+        <div class="deadline">
+            ⚠️ КРИТИЧЕСКИЙ ДЕДЛАЙН: 31 ДЕКАБРЯ 2026 ГОДА
+        </div>
+
+        <!-- TABLE OF CONTENTS -->
+        <div class="toc">
+            <h3>📋 Содержание</h3>
+            <ul>
+                <li><a href="#why-important">1. Почему это важно</a></li>
+                <li><a href="#regimes">2. Обзор всех налоговых режимов</a></li>
+                <li><a href="#limits">3. Критические ограничения УСН</a></li>
+                <li><a href="#nds">4. НДС на УСН с 2025 года</a></li>
+                <li><a href="#how-to-choose">5. Как выбрать режим</a></li>
+                <li><a href="#faq">6. Часты вопросы (FAQ)</a></li>
+                <li><a href="#checklist">7. Чек-лист действий</a></li>
+            </ul>
+        </div>
+
+        <!-- SECTION 1: WHY IMPORTANT -->
+        <div id="why-important" class="section">
+            <h2>1. 💡 Почему это важно</h2>
+
+            <div class="alert alert-danger">
+                <strong>⚠️ Что будет, если не выбрать вовремя?</strong><br>
+                Если вы не подадите уведомление до 31 декабря 2026 года, вы останетесь на текущем режиме или автоматически перейдете на ОСН (общую систему) с высокими налогами!
+            </div>
+
+            <!-- VISUAL INFOGRAPHIC: SAVINGS -->
+            <div class="card">
+                <h3 style="text-align: center;">💰 Визуальное сравнение налоговой нагрузки</h3>
+                <p style="text-align: center;"><strong>Пример:</strong> ИП с доходом 3 млн руб/год и расходами 2 млн руб/год</p>
+
+                <!-- SVG BAR CHART -->
+<svg viewBox="0 0 800 380" style="width: 100%; max-width: 800px; margin: 30px auto; display: block;">
+                    <!-- Background -->
+                    <rect width="800" height="380" fill="#FDFCF9"/>
+
+                    <!-- Grid lines -->
+                    <line x1="150" y1="70" x2="150" y2="300" stroke="#DDD5C7" stroke-width="2"/>
+                    <line x1="150" y1="300" x2="750" y2="300" stroke="#DDD5C7" stroke-width="2"/>
+
+                    <!-- Y-axis labels -->
+                    <text x="140" y="75" text-anchor="end" font-size="14" fill="#6B5D4F">400,000₽</text>
+                    <text x="140" y="150" text-anchor="end" font-size="14" fill="#6B5D4F">300,000₽</text>
+                    <text x="140" y="225" text-anchor="end" font-size="14" fill="#6B5D4F">200,000₽</text>
+                    <text x="140" y="300" text-anchor="end" font-size="14" fill="#6B5D4F">100,000₽</text>
+
+                    <!-- Bar 1: ОСН -->
+                    <rect x="180" y="70" width="100" height="230" fill="#C67B5C" opacity="0.8"/>
+                    <text x="230" y="320" text-anchor="middle" font-size="15" font-weight="600" fill="#3E3528">ОСН</text>
+                    <text x="230" y="340" text-anchor="middle" font-size="18" font-weight="700" fill="#C67B5C">400,000₽</text>
+
+                    <!-- Bar 2: УСН 6% -->
+                    <rect x="310" y="249" width="100" height="51" fill="#8B9E7A" opacity="0.8"/>
+                    <text x="360" y="320" text-anchor="middle" font-size="15" font-weight="600" fill="#3E3528">УСН 6%</text>
+                    <text x="360" y="340" text-anchor="middle" font-size="18" font-weight="700" fill="#8B9E7A">90,000₽</text>
+                    <text x="360" y="220" text-anchor="middle" font-size="13" font-weight="600" fill="#8B9E7A">экономия</text>
+                    <text x="360" y="237" text-anchor="middle" font-size="13" font-weight="600" fill="#8B9E7A">310,000₽</text>
+
+                    <!-- Bar 3: УСН 15% -->
+                    <rect x="440" y="215" width="100" height="85" fill="#8B9E7A" opacity="0.8"/>
+                    <text x="490" y="320" text-anchor="middle" font-size="15" font-weight="600" fill="#3E3528">УСН 15%</text>
+                    <text x="490" y="340" text-anchor="middle" font-size="18" font-weight="700" fill="#8B9E7A">150,000₽</text>
+                    <text x="490" y="185" text-anchor="middle" font-size="13" font-weight="600" fill="#8B9E7A">экономия</text>
+                    <text x="490" y="202" text-anchor="middle" font-size="13" font-weight="600" fill="#8B9E7A">250,000₽</text>
+
+                    <!-- Bar 4: АУСН -->
+                    <rect x="570" y="164" width="100" height="136" fill="#D4A574" opacity="0.8"/>
+                    <text x="620" y="320" text-anchor="middle" font-size="15" font-weight="600" fill="#3E3528">АУСН</text>
+                    <text x="620" y="340" text-anchor="middle" font-size="18" font-weight="700" fill="#D4A574">240,000₽</text>
+                    <text x="620" y="135" text-anchor="middle" font-size="13" font-weight="600" fill="#D4A574">экономия</text>
+                    <text x="620" y="152" text-anchor="middle" font-size="13" font-weight="600" fill="#D4A574">160,000₽</text>
+                </svg>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Налоговый режим</th>
+                            <th>Налог в год</th>
+                            <th>Экономия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ОСН (общая система)</td>
+                            <td style="color: var(--danger); font-weight: 700;">~400 000₽</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>УСН 6%</td>
+                            <td style="color: var(--success); font-weight: 700;">90 000₽</td>
+                            <td style="color: var(--success); font-weight: 700;">-310 000₽</td>
+                        </tr>
+                        <tr>
+                            <td>УСН 15%</td>
+                            <td style="color: var(--success); font-weight: 700;">150 000₽</td>
+                            <td style="color: var(--success); font-weight: 700;">-250 000₽</td>
+                        </tr>
+                        <tr>
+                            <td>АУСН 8%</td>
+                            <td style="color: var(--warning); font-weight: 700;">240 000₽</td>
+                            <td style="color: var(--warning); font-weight: 700;">-160 000₽</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <div class="stat-box">
+                        <span class="stat-number">до 310 000₽</span>
+                        <span class="stat-label">экономия в год</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: REGIMES OVERVIEW -->
+        <div id="regimes" class="section">
+            <h2>2. 📑 Обзор всех налоговых режимов</h2>
+
+            <!-- УСН 6% -->
+            <div class="regime-card">
+                <div class="regime-header">
+                    <div class="regime-icon">💼</div>
+                    <div class="regime-title">
+                        <h3 style="margin: 0;">УСН "Доходы"</h3>
+                        <p style="color: var(--text-secondary); margin: 5px 0;">Самый популярный режим для услуг</p>
+                    </div>
+                    <div class="regime-rate">6%</div>
+                </div>
+
+                <div class="formula-box">
+                    Налог = Доход × 6%<br>
+                    Минус страховые взносы (до 100% для ИП без сотрудников)
+                </div>
+
+                <div class="alert alert-success" style="margin: 20px 0; padding: 15px; background: #e8f5e9; border-left: 4px solid #4caf50;">
+                    <h4 style="margin-top: 0; color: #2e7d32;">💡 Как работает вычет страховых взносов</h4>
+                    <p>Страховые взносы <strong>уменьшают сумму налога к уплате</strong>. Это реальная экономия!</p>
+
+                    <p><strong>Правила вычета:</strong></p>
+                    <ul style="margin: 10px 0;">
+                        <li><strong>ИП без сотрудников:</strong> вычитает 100% взносов (можно уменьшить налог до нуля)</li>
+                        <li><strong>ИП с сотрудниками:</strong> вычитает взносы, но не более 50% от суммы налога</li>
+                        <li><strong>ООО:</strong> вычитает взносы за сотрудников, но не более 50% от налога</li>
+                    </ul>
+
+                    <p><strong>📊 Пример для ИП без сотрудников:</strong></p>
+                    <div style="background: white; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px;">
+                        Доход: 3 000 000 ₽<br>
+                        Налог начислен (6%): 180 000 ₽<br>
+                        Страховые взносы: 76 500 ₽<br>
+                        <strong style="color: #4caf50;">Вычет: −76 500 ₽</strong><br>
+                        ─────────────────────<br>
+                        <strong>Налог к уплате: 103 500 ₽</strong> (экономия 76 500 ₽!)<br>
+                        Плюс взносы: +76 500 ₽<br>
+                        ─────────────────────<br>
+                        Итого всего: 180 000 ₽
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>🎯 Кому подходит:</strong> Услуги с минимальными расходами • Консалтинг • Дизайн • IT • Онлайн-бизнес • Инфопродукты
+                </div>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Плюсы</h4>
+                        <ul>
+                            <li>Простой учет (только доходы)</li>
+                            <li>Не нужно подтверждать расходы</li>
+                            <li>Можно вычесть страховые взносы</li>
+                            <li>Одна декларация в год</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Минусы</h4>
+                        <ul>
+                            <li>Не учитываются расходы бизнеса</li>
+                            <li>При больших расходах невыгодно</li>
+                            <li>Есть лимиты по доходу</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- УСН 15% -->
+            <div class="regime-card">
+                <div class="regime-header">
+                    <div class="regime-icon">🏪</div>
+                    <div class="regime-title">
+                        <h3 style="margin: 0;">УСН "Доходы минус расходы"</h3>
+                        <p style="color: var(--text-secondary); margin: 5px 0;">Для бизнеса с большими расходами</p>
+                    </div>
+                    <div class="regime-rate">15%</div>
+                </div>
+
+                <div class="formula-box">
+                    Налог = (Доход - Расходы) × 15%<br>
+                    Минимальный налог = Доход × 1%
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>🎯 Кому подходит:</strong> Торговля • Производство • Общепит • Когда расходы больше 60% от доходов
+                </div>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Плюсы</h4>
+                        <ul>
+                            <li>Учитываются все расходы</li>
+                            <li>Выгодно при больших расходах</li>
+                            <li>Можно переносить убытки</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Минусы</h4>
+                        <ul>
+                            <li>Нужно подтверждать расходы документами</li>
+                            <li>Сложнее учет</li>
+                            <li>Не все расходы можно учесть</li>
+                            <li>Минимальный налог 1% даже при убытке</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- АУСН -->
+            <div class="regime-card">
+                <div class="regime-header">
+                    <div class="regime-icon">🤖</div>
+                    <div class="regime-title">
+                        <h3 style="margin: 0;">АУСН (автоматизированная УСН)</h3>
+                        <p style="color: var(--text-secondary); margin: 5px 0;">Новый режим с автоматическим расчетом</p>
+                    </div>
+                    <div class="regime-rate">8% / 20%</div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Важно:</strong> АУСН доступна в рамках эксперимента в ряде регионов России. Список регионов постоянно расширяется. Проверьте доступность в вашем регионе на <strong>nalog.gov.ru</strong> или в вашем банке.
+                </div>
+
+                <div class="formula-box">
+                    АУСН "Доходы" = 8%<br>
+                    АУСН "Доходы минус расходы" = 20%<br>
+                    БЕЗ страховых взносов!
+                </div>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Плюсы</h4>
+                        <ul>
+                            <li>Не нужно платить страховые взносы</li>
+                            <li>Банк считает налоги автоматически</li>
+                            <li>Никаких деклараций</li>
+                            <li>Минимум бюрократии</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Минусы</h4>
+                        <ul>
+                            <li>Только 4 региона</li>
+                            <li>Только безнал (нельзя наличку)</li>
+                            <li>Лимиты: доход до 60 млн, 5 сотрудников</li>
+                            <li>Нет накопления пенсии</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПАТЕНТ -->
+            <div class="regime-card">
+                <div class="regime-header">
+                    <div class="regime-icon">📜</div>
+                    <div class="regime-title">
+                        <h3 style="margin: 0;">Патентная система</h3>
+                        <p style="color: var(--text-secondary); margin: 5px 0;">Фиксированная стоимость на год</p>
+                    </div>
+                    <div class="regime-rate" style="font-size: 1.5em;">Фикс.</div>
+                </div>
+
+                <div class="formula-box">
+                    Стоимость патента = фиксированная сумма на год<br>
+                    (зависит от региона и вида деятельности)
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>🎯 Кому подходит:</strong> Только для ИП • Розничная торговля • Парикмахерские • Ремонт • Репетиторство • До 15 сотрудников
+                </div>
+
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Плюсы</h4>
+                        <ul>
+                            <li>Фиксированная стоимость (не зависит от дохода)</li>
+                            <li>Можно купить в любое время года</li>
+                            <li>Простой учет</li>
+                            <li>Можно совмещать с УСН</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ Минусы</h4>
+                        <ul>
+                            <li>Платишь даже при нулевом доходе</li>
+                            <li>Только определенные виды деятельности</li>
+                            <li>Лимит дохода 60 млн руб/год</li>
+                            <li>С 2027 года: НДС при доходе > 15 млн</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: CRITICAL LIMITS -->
+        <div id="limits" class="section">
+            <h2>3. 🚨 Критические ограничения УСН</h2>
+
+            <div class="alert alert-danger">
+                <strong>⚠️ ВАЖНО!</strong> У УСН есть ТРИ критических порога по доходу. Превышение каждого имеет свои последствия!
+            </div>
+
+            <div class="threshold-chart">
+                <h3 style="text-align: center; margin-bottom: 30px;">Три порога для УСН в 2027 году</h3>
+
+                <!-- SVG VISUAL INFOGRAPHIC FOR THRESHOLDS -->
+                <svg viewBox="0 0 1020 420" style="width: 100%; max-width: 1020px; margin: 30px auto; display: block;">
+                    <!-- Zone 1: Safe (Green) -->
+                    <rect x="50" y="60" width="210" height="280" fill="#8B9E7A" opacity="0.3" rx="15"/>
+                    <text x="155" y="110" text-anchor="middle" font-size="40" font-weight="700" fill="#8B9E7A">🟢</text>
+                    <text x="155" y="165" text-anchor="middle" font-size="26" font-weight="700" fill="#3E3528">0 - 60</text>
+                    <text x="155" y="195" text-anchor="middle" font-size="17" fill="#3E3528">млн руб</text>
+                    <text x="155" y="235" text-anchor="middle" font-size="15" fill="#6B5D4F">УСН 6%</text>
+                    <text x="155" y="255" text-anchor="middle" font-size="15" fill="#6B5D4F">или 15%</text>
+                    <text x="155" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#8B9E7A">БЕЗ НДС</text>
+                    <text x="155" y="310" text-anchor="middle" font-size="18" font-weight="700" fill="#8B9E7A">✓ Безопасно</text>
+
+                    <!-- Arrow 1 -->
+                    <text x="285" y="210" font-size="40" fill="#C9A86A">→</text>
+
+                    <!-- Zone 2: Warning (Yellow) -->
+                    <rect x="330" y="60" width="210" height="280" fill="#D4A574" opacity="0.3" rx="15"/>
+                    <text x="435" y="110" text-anchor="middle" font-size="40" font-weight="700" fill="#D4A574">⚠️</text>
+                    <text x="435" y="165" text-anchor="middle" font-size="26" font-weight="700" fill="#3E3528">60 - 199</text>
+                    <text x="435" y="195" text-anchor="middle" font-size="17" fill="#3E3528">млн руб</text>
+                    <text x="435" y="235" text-anchor="middle" font-size="15" fill="#6B5D4F">УСН 6%</text>
+                    <text x="435" y="255" text-anchor="middle" font-size="15" fill="#6B5D4F">или 15%</text>
+                    <text x="435" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#D4A574">+ НДС 5-7%</text>
+                    <text x="435" y="310" text-anchor="middle" font-size="17" font-weight="700" fill="#D4A574">Добавляется</text>
+                    <text x="435" y="330" text-anchor="middle" font-size="17" font-weight="700" fill="#D4A574">НДС</text>
+
+                    <!-- Arrow 2 -->
+                    <text x="565" y="210" font-size="40" fill="#C9A86A">→</text>
+
+                    <!-- Zone 3: Danger (Orange) -->
+                    <rect x="610" y="60" width="210" height="280" fill="#C67B5C" opacity="0.3" rx="15"/>
+                    <text x="715" y="110" text-anchor="middle" font-size="40" font-weight="700" fill="#C67B5C">🔴</text>
+                    <text x="715" y="165" text-anchor="middle" font-size="26" font-weight="700" fill="#3E3528">199 - 265</text>
+                    <text x="715" y="195" text-anchor="middle" font-size="17" fill="#3E3528">млн руб</text>
+                    <text x="715" y="235" text-anchor="middle" font-size="15" font-weight="700" fill="#C67B5C">УСН 8%</text>
+                    <text x="715" y="255" text-anchor="middle" font-size="15" font-weight="700" fill="#C67B5C">или 20%</text>
+                    <text x="715" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#C67B5C">+ НДС 5-7%</text>
+                    <text x="715" y="310" text-anchor="middle" font-size="17" font-weight="700" fill="#C67B5C">Высокие</text>
+                    <text x="715" y="330" text-anchor="middle" font-size="17" font-weight="700" fill="#C67B5C">ставки</text>
+
+                    <!-- Zone 4: Critical (Dark Red) -->
+                    <rect x="845" y="90" width="155" height="210" fill="#A85442" opacity="0.3" rx="15"/>
+                    <text x="922" y="135" text-anchor="middle" font-size="38" font-weight="700" fill="#A85442">🚫</text>
+                    <text x="922" y="180" text-anchor="middle" font-size="20" font-weight="700" fill="#3E3528">> 265.8</text>
+                    <text x="922" y="205" text-anchor="middle" font-size="15" fill="#3E3528">млн руб</text>
+                    <text x="922" y="240" text-anchor="middle" font-size="16" font-weight="700" fill="#A85442">Переход</text>
+                    <text x="922" y="260" text-anchor="middle" font-size="16" font-weight="700" fill="#A85442">на ОСН</text>
+                </svg>
+
+                <div style="margin-top: 60px;">
+                    <div class="card" style="background: rgba(139, 158, 122, 0.1); border-color: var(--success);">
+                        <strong>🟢 До 60 млн руб/год</strong><br>
+                        Работаете на стандартной УСН 6% или 15% без НДС
+                    </div>
+
+                    <div class="card" style="background: rgba(212, 165, 116, 0.1); border-color: var(--warning);">
+                        <strong>⚠️ 60 - 199.35 млн руб/год</strong><br>
+                        УСН 6% или 15% + добавляется НДС (5% или 7%)
+                    </div>
+
+                    <div class="card" style="background: rgba(198, 123, 92, 0.1); border-color: var(--danger);">
+                        <strong>🔴 199.35 - 265.8 млн руб/год</strong><br>
+                        Повышенные ставки УСН 8% или 20% + НДС (5% или 7%)
+                    </div>
+
+                    <div class="card" style="background: rgba(198, 123, 92, 0.2); border-color: var(--danger);">
+                        <strong>🚫 Больше 265.8 млн руб/год</strong><br>
+                        АВТОМАТИЧЕСКИЙ переход на ОСН с начала квартала превышения
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>📊 Лимиты по сотрудникам:</strong><br>
+                • До 100 человек — стандартные ставки 6%/15%<br>
+                • 101-130 человек — повышенные ставки 8%/20%<br>
+                • Больше 130 — переход на ОСН
+            </div>
+        </div>
+
+        <!-- SECTION 4: VAT ON USN -->
+        <div id="nds" class="section">
+            <h2>4. 🚨 НДС на УСН с 2025 года</h2>
+
+            <div class="alert alert-danger">
+                <strong>⚠️ КРИТИЧЕСКОЕ ИЗМЕНЕНИЕ!</strong><br>
+                С 1 января 2025 года ВСЕ на УСН стали потенциальными плательщиками НДС!<br>
+                <em>Федеральный закон № 176-ФЗ от 12.07.2024</em>
+            </div>
+
+            <div class="card">
+                <h3>Когда нужно платить НДС на УСН?</h3>
+                <div class="number-highlight" style="text-align: center;">
+                    Если доход за предыдущий год > 60 млн ₽
+                </div>
+                <p style="text-align: center; font-size: 1.2em;">
+                    В 2027 году платят НДС те, чей доход за 2026 год превысил 60 миллионов рублей
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Ставки НДС для УСН</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Режим</th>
+                            <th>Ставка УСН</th>
+                            <th>Ставка НДС</th>
+                            <th>Итого нагрузка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>УСН "Доходы"</td>
+                            <td>6%</td>
+                            <td style="color: var(--warning); font-weight: 700;">5%</td>
+                            <td style="color: var(--danger); font-weight: 700;">11%</td>
+                        </tr>
+                        <tr>
+                            <td>УСН "Доходы минус расходы"</td>
+                            <td>15%</td>
+                            <td style="color: var(--warning); font-weight: 700;">7%</td>
+                            <td style="color: var(--danger); font-weight: 700;">22%</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" style="background: var(--bg-secondary); font-style: italic;">
+                                Для сравнения: общая ставка НДС на ОСН = 22%
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flowchart">
+                <h3 style="text-align: center; margin-bottom: 20px;">Три сценария налоговой нагрузки</h3>
+
+                <div class="flow-step">
+                    <strong style="color: var(--success);">📊 Доход до 60 млн руб</strong><br>
+                    УСН 6% = 6% налог<br>
+                    <em>Работаете спокойно без НДС</em>
+                </div>
+
+                <div class="flow-step">
+                    <strong style="color: var(--warning);">📊 Доход 60-199 млн руб</strong><br>
+                    УСН 6% + НДС 5% = 11% налог<br>
+                    <em>Добавляется НДС, но остаетесь на УСН</em>
+                </div>
+
+                <div class="flow-step">
+                    <strong style="color: var(--danger);">📊 Доход 199-265 млн руб</strong><br>
+                    УСН 8% + НДС 5% = 13% налог<br>
+                    <em>Повышенная ставка УСН + НДС</em>
+                </div>
+
+                <div class="flow-step" style="border-color: var(--danger); background: rgba(198, 123, 92, 0.1);">
+                    <strong style="color: var(--danger);">📊 Доход больше 265.8 млн руб</strong><br>
+                    Переход на ОСН (общая система)<br>
+                    <em>Автоматический переход с начала квартала</em>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>✅ Хорошая новость:</strong> Вы можете принимать входящий НДС к вычету!<br>
+                Если вы купили товар за 6 млн + НДС 1.32 млн, а продали за 10 млн с НДС 500 тыс, вы можете вернуть разницу 820 тыс руб из бюджета.
+            </div>
+
+            <div class="card">
+                <h3>Как избежать НДС на УСН?</h3>
+                <ul style="font-size: 1.1em; line-height: 1.8;">
+                    <li><strong>Способ 1:</strong> Держите доход ниже 60 млн руб/год</li>
+                    <li><strong>Способ 2:</strong> Проверьте региональные льготы (есть в некоторых отраслях)</li>
+                    <li><strong>Способ 3:</strong> Выполняйте дополнительные условия:
+                        <ul style="margin-left: 30px; margin-top: 10px;">
+                            <li>Зарплата сотрудников ≥ среднеотраслевой в регионе</li>
+                            <li>Доход от основной деятельности ≥ 70-90% от общего дохода</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="alert alert-warning" style="margin-top: 20px;">
+                    <strong>⚠️ Важно:</strong> Региональные льготы действуют не везде! Проверяйте на сайте ИФНС вашего региона.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: HOW TO CHOOSE -->
+        <div id="how-to-choose" class="section">
+            <h2>5. 🎯 Как выбрать оптимальный режим</h2>
+
+            <!-- SVG DECISION TREE -->
+            <div style="background: var(--bg-secondary); padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h3 style="text-align: center; margin-bottom: 30px;">Визуальное дерево решений</h3>
+
+                <svg viewBox="0 0 1100 680" style="width: 100%; max-width: 1100px; margin: 0 auto; display: block;">
+                    <!-- Start node -->
+                    <rect x="450" y="20" width="200" height="60" fill="#C9A86A" rx="30"/>
+                    <text x="550" y="55" text-anchor="middle" font-size="18" font-weight="700" fill="white">СТАРТ</text>
+
+                    <!-- Line down from start -->
+                    <line x1="550" y1="80" x2="550" y2="120" stroke="#C9A86A" stroke-width="3"/>
+
+                    <!-- Question 1: IP or OOO -->
+                    <rect x="400" y="120" width="300" height="70" fill="#EDE7DC" stroke="#C9A86A" stroke-width="3" rx="10"/>
+                    <text x="550" y="162" text-anchor="middle" font-size="17" font-weight="600" fill="#3E3528">ИП или ООО?</text>
+
+                    <!-- Branches from Q1 -->
+                    <line x1="450" y1="190" x2="250" y2="240" stroke="#C9A86A" stroke-width="3"/>
+                    <text x="330" y="215" text-anchor="middle" font-size="14" font-weight="600" fill="#3E3528">ИП</text>
+
+                    <line x1="650" y1="190" x2="850" y2="240" stroke="#C9A86A" stroke-width="3"/>
+                    <text x="770" y="215" text-anchor="middle" font-size="14" font-weight="600" fill="#3E3528">ООО</text>
+
+                    <!-- Question 2 LEFT (IP): Income -->
+                    <rect x="100" y="240" width="300" height="70" fill="#EDE7DC" stroke="#8B9E7A" stroke-width="3" rx="10"/>
+                    <text x="250" y="282" text-anchor="middle" font-size="16" font-weight="600" fill="#3E3528">Доход на 2027?</text>
+
+                    <!-- Question 2 RIGHT (OOO): Income -->
+                    <rect x="700" y="240" width="300" height="70" fill="#EDE7DC" stroke="#8B9E7A" stroke-width="3" rx="10"/>
+                    <text x="850" y="282" text-anchor="middle" font-size="16" font-weight="600" fill="#3E3528">Доход на 2027?</text>
+
+                    <!-- Branches from Q2 LEFT (IP) -->
+                    <line x1="150" y1="310" x2="85" y2="360" stroke="#8B9E7A" stroke-width="2"/>
+                    <text x="110" y="340" text-anchor="end" font-size="12" font-weight="600" fill="#3E3528">< 3 млн</text>
+
+                    <line x1="250" y1="310" x2="250" y2="360" stroke="#8B9E7A" stroke-width="2"/>
+                    <text x="250" y="345" text-anchor="middle" font-size="12" font-weight="600" fill="#3E3528">3-60 млн</text>
+
+                    <line x1="350" y1="310" x2="415" y2="360" stroke="#8B9E7A" stroke-width="2"/>
+                    <text x="390" y="340" text-anchor="start" font-size="12" font-weight="600" fill="#3E3528">> 60 млн</text>
+
+                    <!-- Branches from Q2 RIGHT (OOO) -->
+                    <line x1="750" y1="310" x2="685" y2="360" stroke="#8B9E7A" stroke-width="2"/>
+                    <text x="710" y="340" text-anchor="end" font-size="12" font-weight="600" fill="#3E3528">< 60 млн</text>
+
+                    <line x1="850" y1="310" x2="850" y2="360" stroke="#8B9E7A" stroke-width="2"/>
+                    <text x="850" y="345" text-anchor="middle" font-size="12" font-weight="600" fill="#3E3528">60-265 млн</text>
+
+                    <line x1="950" y1="310" x2="1015" y2="360" stroke="#8B9E7A" stroke-width="2"/>
+                    <text x="990" y="340" text-anchor="start" font-size="12" font-weight="600" fill="#3E3528">> 265 млн</text>
+
+                    <!-- Results for IP (LEFT) - centered around x=250 -->
+                    <!-- AUSN -->
+                    <rect x="20" y="360" width="130" height="80" fill="#D4A574" opacity="0.8" rx="10"/>
+                    <text x="85" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="white">АУСН</text>
+                    <text x="85" y="412" text-anchor="middle" font-size="11" fill="white">8% или 20%</text>
+                    <text x="85" y="430" text-anchor="middle" font-size="10" fill="white">Если доступна</text>
+
+                    <!-- USN -->
+                    <rect x="185" y="360" width="130" height="80" fill="#8B9E7A" opacity="0.8" rx="10"/>
+                    <text x="250" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="white">УСН</text>
+                    <text x="250" y="412" text-anchor="middle" font-size="11" fill="white">6% или 15%</text>
+                    <text x="250" y="430" text-anchor="middle" font-size="10" fill="white">Без НДС</text>
+
+                    <!-- USN + VAT -->
+                    <rect x="350" y="360" width="130" height="80" fill="#D4A574" opacity="0.8" rx="10"/>
+                    <text x="415" y="385" text-anchor="middle" font-size="14" font-weight="700" fill="white">УСН+НДС</text>
+                    <text x="415" y="405" text-anchor="middle" font-size="10" fill="white">6%+5%</text>
+                    <text x="415" y="420" text-anchor="middle" font-size="10" fill="white">или 15%+7%</text>
+                    <text x="415" y="435" text-anchor="middle" font-size="10" fill="white">или ОСН</text>
+
+                    <!-- Results for OOO (RIGHT) - centered around x=850 -->
+                    <!-- USN for OOO -->
+                    <rect x="620" y="360" width="130" height="80" fill="#8B9E7A" opacity="0.8" rx="10"/>
+                    <text x="685" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="white">УСН</text>
+                    <text x="685" y="412" text-anchor="middle" font-size="11" fill="white">6% или 15%</text>
+                    <text x="685" y="430" text-anchor="middle" font-size="10" fill="white">Без НДС</text>
+
+                    <!-- USN + VAT for OOO -->
+                    <rect x="785" y="360" width="130" height="80" fill="#D4A574" opacity="0.8" rx="10"/>
+                    <text x="850" y="385" text-anchor="middle" font-size="14" font-weight="700" fill="white">УСН+НДС</text>
+                    <text x="850" y="405" text-anchor="middle" font-size="10" fill="white">6-8%</text>
+                    <text x="850" y="420" text-anchor="middle" font-size="10" fill="white">+ НДС</text>
+                    <text x="850" y="435" text-anchor="middle" font-size="10" fill="white">5-7%</text>
+
+                    <!-- OSN for OOO -->
+                    <rect x="950" y="360" width="130" height="80" fill="#C67B5C" opacity="0.8" rx="10"/>
+                    <text x="1015" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="white">ОСН</text>
+                    <text x="1015" y="412" text-anchor="middle" font-size="11" fill="white">Общая</text>
+                    <text x="1015" y="430" text-anchor="middle" font-size="10" fill="white">НДС 22%</text>
+
+                    <!-- Bottom note -->
+                    <rect x="300" y="490" width="500" height="150" fill="#FDFCF9" stroke="#C9A86A" stroke-width="2" rx="10"/>
+                    <text x="550" y="525" text-anchor="middle" font-size="17" font-weight="700" fill="#C9A86A">💡 Ключевой вопрос</text>
+                    <text x="550" y="555" text-anchor="middle" font-size="15" fill="#3E3528">Какой % расходов от дохода?</text>
+                    <text x="550" y="585" text-anchor="middle" font-size="13" fill="#6B5D4F">Расходы < 60% → выбирайте УСН 6%</text>
+                    <text x="550" y="610" text-anchor="middle" font-size="13" fill="#6B5D4F">Расходы > 60% → выбирайте УСН 15%</text>
+                    <text x="550" y="630" text-anchor="middle" font-size="12" font-style="italic" fill="#6B5D4F">Используйте калькулятор для точного расчета!</text>
+                </svg>
+            </div>
+
+            <div class="flowchart">
+                <h3 style="text-align: center; margin-bottom: 20px;">Простая схема выбора</h3>
+
+                <div class="flow-step">
+                    <strong>Шаг 1:</strong> Какая у вас форма?<br>
+                    • ИП → все режимы доступны<br>
+                    • ООО → УСН, АУСН или ОСН (патент нельзя)
+                </div>
+
+                <div class="flow-step">
+                    <strong>Шаг 2:</strong> Какой ваш прогноз дохода на 2027 год?<br>
+                    • До 3 млн → АУСН (если доступна в регионе)<br>
+                    • 3-60 млн → УСН 6% или 15%<br>
+                    • Больше 60 млн → УСН + НДС или ОСН
+                </div>
+
+                <div class="flow-step">
+                    <strong>Шаг 3:</strong> Какой процент расходов от дохода?<br>
+                    • Меньше 60% → УСН 6%<br>
+                    • Больше 60% → УСН 15%
+                </div>
+
+                <div class="flow-step" style="background: rgba(139, 158, 122, 0.1); border-color: var(--success);">
+                    <strong>Результат:</strong> Используйте калькулятор для точного расчета!<br>
+                    <em>Введите свои данные и сравните все варианты</em>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Калькулятор налогов 2027</h3>
+                <p style="font-size: 1.1em; margin: 15px 0;">
+                    Используйте прилагаемый HTML-калькулятор для точного расчета налогов по всем режимам.<br>
+                    Файл: <code>КАЛЬКУЛЯТОР_Налоги_2027.html</code>
+                </p>
+                <div class="alert alert-info">
+                    <strong>💡 Не забудьте отметить галочку:</strong><br>
+                    "Мой доход за 2026 год превысил 60 млн руб" — чтобы увидеть расчет с учетом НДС!
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: FAQ (abbreviated) -->
+        <div id="faq" class="section">
+            <h2>6. ❓ Часто задаваемые вопросы</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">1. Что будет, если я не подам уведомление до 31 декабря?</div>
+                <p>Вы останетесь на текущем режиме. Если вы на УСН и не продлите — автоматически перейдете на ОСН с высокими налогами.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">2. Можно ли менять режим в течение года?</div>
+                <p><strong>Нет, нельзя.</strong> Перейти на другой режим можно только с 1 января следующего года.<br>
+                <strong>Исключение:</strong> Патент можно купить в любое время.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">3. Когда нужно платить НДС на УСН?</div>
+                <p>С 2025 года вы становитесь плательщиком НДС, если <strong>доход за предыдущий год превысил 60 млн рублей</strong>.</p>
+                <p><strong>Три порога для УСН:</strong></p>
+                <ul>
+                    <li>60 млн — добавляется НДС (остаетесь на УСН 6%/15%)</li>
+                    <li>199.35 млн — переход на повышенные ставки УСН 8%/20% + НДС</li>
+                    <li>265.8 млн — принудительный переход на ОСН</li>
+                </ul>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">4. Какие ставки НДС для УСН?</div>
+                <p>Для УСН действуют <strong>специальные пониженные ставки</strong>:</p>
+                <ul>
+                    <li><strong>УСН "Доходы" 6%:</strong> НДС <strong>5%</strong></li>
+                    <li><strong>УСН "Доходы минус расходы" 15%:</strong> НДС <strong>7%</strong></li>
+                </ul>
+                <p>Для сравнения: общая ставка НДС на ОСН = <strong>22%</strong></p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">5. Как избежать НДС на УСН?</div>
+                <p><strong>Три способа:</strong></p>
+                <ul>
+                    <li>Держите доход ниже 60 млн руб/год</li>
+                    <li>Получите льготу по региональным/отраслевым условиям (зарплата ≥ среднеотраслевой + 70-90% дохода от основной деятельности)</li>
+                    <li>Оптимизация бизнес-структуры (консультация с налоговым юристом!)</li>
+                </ul>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">6. Можно ли принимать НДС к вычету на УСН?</div>
+                <p><strong>ДА!</strong> Если вы платите НДС на УСН (доход > 60 млн), вы можете:</p>
+                <ul>
+                    <li>✅ Принимать входящий НДС к вычету от поставщиков</li>
+                    <li>✅ Уменьшать свой исходящий НДС на входящий</li>
+                    <li>✅ Возвращать разницу из бюджета</li>
+                </ul>
+                <p><strong>⚠️ Новая обязанность:</strong> Нужно вести учет НДС, выставлять счета-фактуры, подавать декларации ежеквартально.</p>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>📚 Полный FAQ с 30 вопросами:</strong> смотрите в текстовом гайде<br>
+                <code>ПРОДУКТ_Налоговый_режим_2027_ПОЛНЫЙ_ГАЙД.md</code>
+            </div>
+        </div>
+
+        <!-- SECTION 7: CHECKLIST -->
+        <div id="checklist" class="section">
+            <h2>7. ✅ Чек-лист действий</h2>
+
+            <div class="alert alert-warning">
+                <strong>⏰ ДО 25 ДЕКАБРЯ 2026</strong>
+            </div>
+
+            <div class="checklist">
+                <div class="checklist-item">
+                    <strong>Шаг 1: Соберите данные о бизнесе</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Прогноз дохода на 2027 год</li>
+                        <li>Прогноз расходов на 2027 год</li>
+                        <li>Количество сотрудников</li>
+                        <li>Текущий налоговый режим</li>
+                        <li>Форма (ИП/ООО)</li>
+                        <li>Регион работы</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item">
+                    <strong>Шаг 2: Рассчитайте налоги</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Откройте калькулятор (КАЛЬКУЛЯТОР_Налоги_2027.html)</li>
+                        <li>Введите свои данные</li>
+                        <li>Посчитайте все доступные режимы</li>
+                        <li>Если доход в 2026 году превысил 60 млн — отметьте галочку для расчета НДС</li>
+                        <li>Сравните все варианты</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item">
+                    <strong>Шаг 3: Выберите оптимальный режим</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Определите самый выгодный вариант</li>
+                        <li>Учтите не только деньги, но и удобство</li>
+                        <li>Проверьте лимиты (доход, сотрудники)</li>
+                        <li>Убедитесь что подходите по условиям</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item">
+                    <strong>Шаг 4: Подготовьте документы</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Скачайте форму уведомления с nalog.gov.ru</li>
+                        <li>Заполните все поля</li>
+                        <li>Проверьте ИНН, КПП</li>
+                        <li>Укажите правильный год (2027)</li>
+                        <li>Подпишите (или подготовьте ЭЦП)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-danger">
+                <strong>⏰ ДО 31 ДЕКАБРЯ 2026 (ДЕДЛАЙН!)</strong>
+            </div>
+
+            <div class="checklist">
+                <div class="checklist-item">
+                    <strong>Шаг 5: Подайте уведомление</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Выберите способ подачи (Личный кабинет / лично / почта)</li>
+                        <li>Отправьте уведомление</li>
+                        <li>Получите подтверждение отправки</li>
+                        <li>Сохраните копию уведомления</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item" style="border-color: var(--success); background: rgba(139, 158, 122, 0.1);">
+                    <strong>✅ Готово! Вы выбрали оптимальный налоговый режим на 2027 год!</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="margin-top: 60px; padding: 30px; background: var(--bg-secondary); border-radius: 15px; text-align: center;">
+            <h3 style="color: var(--accent-dark); margin-bottom: 15px;">✅ Готовы к выбору!</h3>
+            <p style="font-size: 1.1em; line-height: 1.8;">
+                Этот гайд содержит всю необходимую информацию для самостоятельного выбора налогового режима.<br>
+                <strong>Используйте калькулятор для точных расчетов!</strong>
+            </p>
+
+            <div style="margin-top: 30px; padding: 20px; background: var(--accent); color: white; border-radius: 10px;">
+                <strong style="font-size: 1.3em;">💰 Правильный выбор режима может сэкономить сотни тысяч рублей в год!</strong><br>
+                <span style="font-size: 0.9em; opacity: 0.9;">Правильный выбор налогового режима окупится многократно</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center; color: var(--text-secondary); font-size: 0.9em;">
+            <p>Информация актуальна на декабрь 2026 года</p>
+            <p>Основано на Федеральном законе № 176-ФЗ от 12.07.2024 и действующем Налоговом кодексе РФ</p>
+        </div>
+    </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== СТРАНИЦА КАЛЬКУЛЯТОРА ========== -->
+    <div id="calculator" class="page">
+        <button onclick="showPage('home')" class="back-button">← Назад на главную</button>
+
+        <div class="container">
+            <!-- Калькулятор будет здесь -->
+            
+    <div class="container">
+        <div class="header">
+            <h1>🧮 Калькулятор налогов 2027</h1>
+            <p>Выберите оптимальный налоговый режим за 2 минуты</p>
+        </div>
+
+        <div class="deadline">
+            ⏰ До 31 декабря 2026 нужно выбрать налоговый режим!
+        </div>
+
+        <div class="content">
+            <div class="warning-box">
+                <p><strong>⚠️ Важно:</strong> Калькулятор показывает примерные расчеты. Для точных цифр проконсультируйтесь с бухгалтером.</p>
+            </div>
+
+            <div class="section">
+                <h2>📊 Введите данные о вашем бизнесе</h2>
+
+                <div class="input-group">
+                    <label for="income">Прогноз дохода на 2027 год (руб)</label>
+                    <input type="number" id="income" placeholder="Например: 3000000" min="0">
+                    <div class="input-hint">Вся выручка, которую планируете получить</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="expenses">Прогноз расходов на 2027 год (руб)</label>
+                    <input type="number" id="expenses" placeholder="Например: 1500000" min="0">
+                    <div class="input-hint">Расходы, подтвержденные документами (закупки, зарплата, аренда и т.д.)</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="employees">Количество сотрудников</label>
+                    <input type="number" id="employees" placeholder="0" min="0" max="130">
+                    <div class="input-hint">Если работаете один - укажите 0</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="form">Форма бизнеса</label>
+                    <select id="form">
+                        <option value="ip">ИП (Индивидуальный предприниматель)</option>
+                        <option value="ooo">ООО (Общество с ограниченной ответственностью)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="region">Регион</label>
+                    <select id="region">
+                        <option value="moscow">Москва</option>
+                        <option value="mo">Московская область</option>
+                        <option value="spb">Санкт-Петербург</option>
+                        <option value="other">Другой регион</option>
+                        <option value="kaluzhskaya">Калужская область</option>
+                        <option value="tatarstan">Республика Татарстан</option>
+                    </select>
+                    <div class="input-hint">АУСН - экспериментальный режим, доступен в ряде регионов (Москва, МО, Калужская обл., Татарстан, Краснодарский край и др.)</div>
+                </div>
+
+                <div class="input-group" style="background: #e8f5e9; padding: 15px; border-radius: 10px; border: 2px solid #4caf50;">
+                    <label for="patentCost">💚 Стоимость патента в вашем регионе (руб/год) - опционально</label>
+                    <input type="number" id="patentCost" placeholder="Например: 36000" min="0">
+                    <div class="input-hint" style="color: #2e7d32;">
+                        <strong>Для сравнения:</strong> Укажите стоимость патента для вашего вида деятельности.<br>
+                        Узнать стоимость: <strong>nalog.ru</strong> → Налог на профессиональный доход → Калькулятор патента.<br>
+                        Если оставите пустым - патент не будет включен в сравнение.
+                    </div>
+                </div>
+
+                <button class="calculate-btn" onclick="calculate()">🚀 Рассчитать налоги</button>
+            </div>
+
+            <div id="results" class="results">
+                <div class="section">
+                    <h2>💰 Результаты расчета</h2>
+                    <div id="resultsCards"></div>
+                </div>
+
+                <div id="comparisonChart" class="comparison-chart">
+                    <div class="chart-title">📊 Сравнение налоговой нагрузки</div>
+                    <div id="chartBars"></div>
+                </div>
+
+                <div id="recommendation" class="recommendation"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Калькулятор налогов | Версия 1.0</p>
+            <p>Данные актуальны на декабрь 2026 года</p>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            const income = parseFloat(document.getElementById('income').value) || 0;
+            const expenses = parseFloat(document.getElementById('expenses').value) || 0;
+            const employees = parseInt(document.getElementById('employees').value) || 0;
+            const form = document.getElementById('form').value;
+            const region = document.getElementById('region').value;
+            const patentCost = parseFloat(document.getElementById('patentCost').value) || 0; // Стоимость патента
+
+            if (income === 0) {
+                alert('Пожалуйста, укажите прогноз дохода!');
+                return;
+            }
+
+            if (expenses > income) {
+                alert('Расходы не могут быть больше доходов!');
+                return;
+            }
+
+            // ЛИМИТЫ УСН 2027
+            const BASE_INCOME_LIMIT = 199350000; // 199.35 млн - базовая ставка
+            const MAX_INCOME_LIMIT = 265800000;  // 265.8 млн - максимум УСН
+            const BASE_EMPLOYEES_LIMIT = 100;    // базовая ставка
+            const MAX_EMPLOYEES_LIMIT = 130;     // максимум УСН
+
+            // Определяем статус налогоплательщика
+            const incomeLimitStatus =
+                income > MAX_INCOME_LIMIT ? 'exceeded' :
+                income > BASE_INCOME_LIMIT ? 'increased' : 'base';
+
+            const employeesLimitStatus =
+                employees > MAX_EMPLOYEES_LIMIT ? 'exceeded' :
+                employees > BASE_EMPLOYEES_LIMIT ? 'increased' : 'base';
+
+            // УСН доступна только если ОБА лимита не превышены
+            const usnAvailable = incomeLimitStatus !== 'exceeded' && employeesLimitStatus !== 'exceeded';
+
+            // Повышенные ставки если ЛЮБОЙ из лимитов в зоне increased
+            const increasedRates = incomeLimitStatus === 'increased' || employeesLimitStatus === 'increased';
+
+            // Определяем ставки УСН
+            const usn6Rate = increasedRates ? 0.08 : 0.06;
+            const usn15Rate = increasedRates ? 0.20 : 0.15;
+
+            // Расчет страховых взносов для ИП
+            const fixedContributions = 49500;
+            const additionalContributions = income > 300000 ? (income - 300000) * 0.01 : 0;
+            const maxContributions = 277571;
+            const totalContributions = form === 'ip' ? Math.min(fixedContributions + additionalContributions, maxContributions) : 0;
+
+            // УСН "Доходы" (6% или 8%)
+            const usn6Tax = income * usn6Rate;
+            const usn6Deduction = form === 'ip' ? (employees === 0 ? Math.min(totalContributions, usn6Tax) : Math.min(totalContributions, usn6Tax * 0.5)) : 0;
+            const usn6Total = usn6Tax - usn6Deduction + totalContributions;
+
+            // УСН "Доходы минус расходы" (15% или 20%)
+            // ВАЖНО: Страховые взносы включаются в расходы!
+            const taxableBase15 = income - expenses - totalContributions;
+            const usn15Tax = taxableBase15 * usn15Rate;
+            const minTax = income * 0.01;
+            const usn15FinalTax = Math.max(usn15Tax, minTax);
+            const usn15Total = usn15FinalTax + totalContributions;
+
+            // АУСН 8%
+            const ausn8Tax = income * 0.08;
+            const ausn8Total = ausn8Tax;
+
+            // АУСН 20%
+            const ausn20Tax = taxableBase15 * 0.20;
+            const ausn20Total = ausn20Tax;
+
+            // Проверка доступности АУСН
+            const ausnAvailable = ['moscow', 'mo', 'kaluzhskaya', 'tatarstan'].includes(region) && income <= 60000000 && employees <= 5;
+
+            // Собираем предупреждения
+            const warnings = [];
+
+            // Предупреждение об НДС
+            if (income > 60000000) {
+                warnings.push({
+                    type: 'info',
+                    text: `📊 ВНИМАНИЕ: Ваш прогноз дохода на 2027 год ${formatMoney(income)} превышает 60 млн руб. Если этот доход реализуется, то в 2028 году вам нужно будет платить НДС на УСН (5% или 7%). Калькулятор показывает варианты С НДС и БЕЗ НДС для сравнения.`
+                });
+            }
+
+            if (!usnAvailable) {
+                if (income > MAX_INCOME_LIMIT) {
+                    warnings.push({
+                        type: 'danger',
+                        text: `🚨 КРИТИЧНО: Ваш доход ${formatMoney(income)} превышает максимальный лимит УСН (${formatMoney(MAX_INCOME_LIMIT)}). УСН недоступна! Вам подходит только ОСН (общая система налогообложения).`
+                    });
+                }
+                if (employees > MAX_EMPLOYEES_LIMIT) {
+                    warnings.push({
+                        type: 'danger',
+                        text: `🚨 КРИТИЧНО: Количество сотрудников ${employees} превышает максимальный лимит УСН (${MAX_EMPLOYEES_LIMIT}). УСН недоступна! Вам подходит только ОСН.`
+                    });
+                }
+            } else if (increasedRates) {
+                if (incomeLimitStatus === 'increased') {
+                    warnings.push({
+                        type: 'warning',
+                        text: `⚠️ ВАЖНО: Ваш доход ${formatMoney(income)} в зоне ПОВЫШЕННЫХ ставок УСН (от ${formatMoney(BASE_INCOME_LIMIT)} до ${formatMoney(MAX_INCOME_LIMIT)}). Ставки: ${usn6Rate * 100}% вместо 6%, ${usn15Rate * 100}% вместо 15%.`
+                    });
+                }
+                if (employeesLimitStatus === 'increased') {
+                    warnings.push({
+                        type: 'warning',
+                        text: `⚠️ ВАЖНО: Количество сотрудников ${employees} в зоне ПОВЫШЕННЫХ ставок УСН (от ${BASE_EMPLOYEES_LIMIT} до ${MAX_EMPLOYEES_LIMIT}). Ставки: ${usn6Rate * 100}% вместо 6%, ${usn15Rate * 100}% вместо 15%.`
+                    });
+                }
+            } else {
+                // Проверка близости к базовому лимиту (90-100%)
+                const incomePercent = (income / BASE_INCOME_LIMIT) * 100;
+                if (incomePercent >= 90) {
+                    warnings.push({
+                        type: 'info',
+                        text: `📊 ВНИМАНИЕ: Ваш доход составляет ${incomePercent.toFixed(1)}% от базового лимита УСН. При превышении ${formatMoney(BASE_INCOME_LIMIT)} ставки вырастут до ${usn6Rate === 0.06 ? '8%' : '8%'} и ${usn15Rate === 0.15 ? '20%' : '20%'}. Планируйте с запасом!`
+                    });
+                }
+
+                const employeesPercent = (employees / BASE_EMPLOYEES_LIMIT) * 100;
+                if (employeesPercent >= 90 && employees > 0) {
+                    warnings.push({
+                        type: 'info',
+                        text: `📊 ВНИМАНИЕ: У вас ${employees} сотрудников (${employeesPercent.toFixed(0)}% от базового лимита). При превышении ${BASE_EMPLOYEES_LIMIT} человек ставки УСН вырастут.`
+                    });
+                }
+            }
+
+            const results = [];
+
+            // Добавляем УСН "Доходы"
+            if (usnAvailable) {
+                const rateName = usn6Rate === 0.06 ? '6%' : '8% ⚠️';
+                results.push({
+                    name: `УСН "Доходы" ${rateName}`,
+                    tax: usn6Tax,
+                    contributions: totalContributions,
+                    deduction: usn6Deduction,
+                    total: usn6Total,
+                    details: {
+                        [`Налог начислен (${usn6Rate * 100}% от дохода)`]: formatMoney(usn6Tax),
+                        'Вычет страховых взносов': `−${formatMoney(usn6Deduction)}`,
+                        'Налог к уплате после вычета': formatMoney(usn6Tax - usn6Deduction),
+                        'Страховые взносы к уплате': `+${formatMoney(totalContributions)}`,
+                        'Итого всего к уплате': formatMoney(usn6Total)
+                    },
+                    note: increasedRates ? '⚠️ Повышенная ставка из-за превышения базового лимита' : null
+                });
+            }
+
+            // Добавляем УСН "Доходы минус расходы"
+            if (usnAvailable) {
+                const rateName = usn15Rate === 0.15 ? '15%' : '20% ⚠️';
+                results.push({
+                    name: `УСН "Доходы минус расходы" ${rateName}`,
+                    tax: usn15FinalTax,
+                    contributions: totalContributions,
+                    deduction: 0,
+                    total: usn15Total,
+                    details: {
+                        'Доход': formatMoney(income),
+                        'Расходы': formatMoney(expenses),
+                        'База (доход-расход)': formatMoney(taxableBase15),
+                        [`Налог (${usn15Rate * 100}% от базы)`]: formatMoney(usn15Tax),
+                        'Минимальный налог (1%)': formatMoney(minTax),
+                        'Налог к уплате': formatMoney(usn15FinalTax),
+                        'Страховые взносы': formatMoney(totalContributions),
+                        'Итого к уплате': formatMoney(usn15Total)
+                    },
+                    note: increasedRates ? '⚠️ Повышенная ставка из-за превышения базового лимита' : null
+                });
+            }
+
+            // Добавляем варианты с НДС (всегда показываем для информации)
+            if (usnAvailable) {
+                // НДС для УСН "Доходы" - 5%
+                const vat6 = income * 0.05;
+                const usn6TotalWithVAT = usn6Total + vat6;
+                const rateName6 = usn6Rate === 0.06 ? '6%' : '8% ⚠️';
+
+                results.push({
+                    name: `УСН "Доходы" ${rateName6} + НДС 5% 🚨`,
+                    tax: usn6Tax,
+                    contributions: totalContributions,
+                    deduction: usn6Deduction,
+                    total: usn6TotalWithVAT,
+                    details: {
+                        [`Налог УСН начислен (${usn6Rate * 100}% от дохода)`]: formatMoney(usn6Tax),
+                        'Вычет страховых взносов': `−${formatMoney(usn6Deduction)}`,
+                        'Налог УСН к уплате': formatMoney(usn6Tax - usn6Deduction),
+                        'Страховые взносы к уплате': `+${formatMoney(totalContributions)}`,
+                        '🚨 НДС (5% от дохода)': `+${formatMoney(vat6)}`,
+                        'Итого всего к уплате': formatMoney(usn6TotalWithVAT)
+                    },
+                    note: `⚠️ НДС применяется если ваш доход за 2026 год превысил 60 млн руб. НДС 5% - специальная ставка для УСН (общая ставка НДС - 22%).${increasedRates ? ' ⚠️ Повышенная ставка УСН.' : ''}`
+                });
+
+                // НДС для УСН "Доходы минус расходы" - 7%
+                const vat15 = income * 0.07;  // НДС считается от дохода, не от базы!
+                const usn15TotalWithVAT = usn15Total + vat15;
+                const rateName15 = usn15Rate === 0.15 ? '15%' : '20% ⚠️';
+
+                results.push({
+                    name: `УСН "Доходы минус расходы" ${rateName15} + НДС 7% 🚨`,
+                    tax: usn15FinalTax,
+                    contributions: totalContributions,
+                    deduction: 0,
+                    total: usn15TotalWithVAT,
+                    details: {
+                        'Доход': formatMoney(income),
+                        'Расходы': formatMoney(expenses),
+                        'База (доход-расход)': formatMoney(taxableBase15),
+                        [`Налог УСН (${usn15Rate * 100}% от базы)`]: formatMoney(usn15Tax),
+                        'Минимальный налог (1%)': formatMoney(minTax),
+                        'Налог УСН к уплате': formatMoney(usn15FinalTax),
+                        'Страховые взносы': formatMoney(totalContributions),
+                        '🚨 НДС (7% от дохода)': formatMoney(vat15),
+                        'Итого к уплате': formatMoney(usn15TotalWithVAT)
+                    },
+                    note: `⚠️ НДС применяется если ваш доход за 2026 год превысил 60 млн руб. НДС 7% - специальная ставка для УСН (общая ставка НДС - 22%).${increasedRates ? ' ⚠️ Повышенная ставка УСН.' : ''}`
+                });
+            }
+
+            // Добавляем АУСН 8%
+            if (ausnAvailable) {
+                results.push({
+                    name: 'АУСН 8% (Доходы)',
+                    tax: ausn8Tax,
+                    contributions: 0,
+                    deduction: 0,
+                    total: ausn8Total,
+                    details: {
+                        'Налог (8% от дохода)': formatMoney(ausn8Tax),
+                        'Страховые взносы': '0 ₽ (не платятся)',
+                        'Итого к уплате': formatMoney(ausn8Total)
+                    },
+                    note: '✨ Без страховых взносов и отчетности!'
+                });
+            }
+
+            // Добавляем АУСН 20%
+            if (ausnAvailable) {
+                results.push({
+                    name: 'АУСН 20% (Доходы минус расходы)',
+                    tax: ausn20Tax,
+                    contributions: 0,
+                    deduction: 0,
+                    total: ausn20Total,
+                    details: {
+                        'База (доход-расход)': formatMoney(taxableBase15),
+                        'Налог (20% от базы)': formatMoney(ausn20Tax),
+                        'Страховые взносы': '0 ₽ (не платятся)',
+                        'Итого к уплате': formatMoney(ausn20Total)
+                    },
+                    note: '✨ Без страховых взносов и отчетности!'
+                });
+            }
+
+            // Добавляем Патент (если указана стоимость)
+            if (patentCost > 0) {
+                const patentTotal = patentCost + totalContributions;
+
+                results.push({
+                    name: 'Патент 📌',
+                    tax: patentCost,
+                    contributions: totalContributions,
+                    deduction: 0,
+                    total: patentTotal,
+                    details: {
+                        'Стоимость патента': formatMoney(patentCost),
+                        'Страховые взносы': formatMoney(totalContributions),
+                        'Итого к уплате': formatMoney(patentTotal)
+                    },
+                    note: '📌 Доступен для определенных видов деятельности. Лимиты: доход до 60 млн руб, до 15 сотрудников.'
+                });
+            }
+
+            // Находим лучший вариант
+            const bestResult = results.length > 0 ? results.reduce((min, r) => r.total < min.total ? r : min, results[0]) : null;
+
+            // Отображаем результаты
+            displayResults(results, bestResult, income, warnings, usnAvailable);
+        }
+
+        function displayResults(results, bestResult, income, warnings, usnAvailable) {
+            const resultsDiv = document.getElementById('results');
+            const resultsCards = document.getElementById('resultsCards');
+            const chartBars = document.getElementById('chartBars');
+            const recommendation = document.getElementById('recommendation');
+
+            // Очищаем предыдущие результаты
+            resultsCards.innerHTML = '';
+            chartBars.innerHTML = '';
+            recommendation.innerHTML = '';
+
+            // Показываем блок с предупреждениями (если есть)
+            if (warnings.length > 0) {
+                const warningsBlock = document.createElement('div');
+                warningsBlock.style.marginBottom = '20px';
+
+                warnings.forEach(warning => {
+                    const warningDiv = document.createElement('div');
+                    warningDiv.style.padding = '15px';
+                    warningDiv.style.borderRadius = '10px';
+                    warningDiv.style.marginBottom = '10px';
+                    warningDiv.style.fontWeight = '500';
+                    warningDiv.style.lineHeight = '1.5';
+
+                    if (warning.type === 'danger') {
+                        warningDiv.style.background = '#ffebee';
+                        warningDiv.style.color = '#c62828';
+                        warningDiv.style.border = '2px solid #ef5350';
+                    } else if (warning.type === 'warning') {
+                        warningDiv.style.background = '#fff3e0';
+                        warningDiv.style.color = '#e65100';
+                        warningDiv.style.border = '2px solid #ff9800';
+                    } else {
+                        warningDiv.style.background = '#e3f2fd';
+                        warningDiv.style.color = '#1565c0';
+                        warningDiv.style.border = '2px solid #42a5f5';
+                    }
+
+                    warningDiv.textContent = warning.text;
+                    warningsBlock.appendChild(warningDiv);
+                });
+
+                resultsCards.appendChild(warningsBlock);
+            }
+
+            // Если УСН недоступна - показываем сообщение
+            if (!usnAvailable) {
+                const noUsnMessage = document.createElement('div');
+                noUsnMessage.style.padding = '30px';
+                noUsnMessage.style.background = '#ffebee';
+                noUsnMessage.style.borderRadius = '15px';
+                noUsnMessage.style.textAlign = 'center';
+                noUsnMessage.style.marginTop = '20px';
+                noUsnMessage.innerHTML = `
+                    <h3 style="color: #c62828; margin-bottom: 15px;">❌ УСН недоступна для ваших параметров</h3>
+                    <p style="color: #666; font-size: 16px; line-height: 1.6;">
+                        Вы превысили максимальные лимиты упрощенной системы налогообложения.<br>
+                        Вам необходимо работать на <strong>ОСН (общей системе налогообложения)</strong>.<br><br>
+                        <strong>Рекомендация:</strong> Обратитесь к бухгалтеру для расчета налогов на ОСН.
+                    </p>
+                `;
+                resultsCards.appendChild(noUsnMessage);
+                resultsDiv.classList.add('show');
+                return; // Прекращаем выполнение, т.к. нечего показывать
+            }
+
+            // Информационное сообщение о дополнительных условиях
+            const infoMessage = document.createElement('div');
+            infoMessage.style.padding = '20px';
+            infoMessage.style.background = '#e3f2fd';
+            infoMessage.style.borderRadius = '10px';
+            infoMessage.style.marginBottom = '20px';
+            infoMessage.style.border = '2px solid #2196f3';
+            infoMessage.innerHTML = `
+                <div style="font-size: 15px; line-height: 1.6; color: #1565c0;">
+                    <strong>ℹ️ ВАЖНО:</strong> Калькулятор рассчитывает налоги по <strong>стандартным федеральным ставкам</strong> (6% и 15%).<br><br>
+                    <strong>Дополнительно проверьте:</strong><br>
+                    • <strong>Региональные льготы:</strong> В вашем регионе могут быть доступны пониженные ставки УСН (1-5% вместо 6%) для определенных видов деятельности.<br>
+                    • <strong>Отраслевые требования:</strong> Для некоторых отраслей (общепит, производство и др.) могут быть дополнительные условия (зарплата не ниже среднеотраслевой, доля дохода от основной деятельности и т.д.).<br>
+                    • <strong>НДС на УСН:</strong> В определенных случаях к УСН может добавиться НДС. Уточните условия для вашей отрасли.<br><br>
+                    <strong>Рекомендация:</strong> Проконсультируйтесь с бухгалтером для точного расчета с учетом всех региональных и отраслевых особенностей.
+                </div>
+            `;
+            resultsCards.appendChild(infoMessage);
+
+            // Создаем карточки результатов
+            results.forEach(result => {
+                const card = document.createElement('div');
+                card.className = 'result-card' + (result === bestResult ? ' best' : '');
+
+                let detailsHTML = '';
+                for (const [key, value] of Object.entries(result.details)) {
+                    detailsHTML += `<div class="result-item"><strong>${key}:</strong> ${value}</div>`;
+                }
+
+                const savings = result === bestResult ? '' : `<div class="result-savings">Переплата: +${formatMoney(result.total - bestResult.total)}</div>`;
+                const note = result.note ? `<div style="margin-top: 10px; color: #667eea; font-weight: bold;">${result.note}</div>` : '';
+
+                card.innerHTML = `
+                    <div class="result-title">${result.name}</div>
+                    <div class="result-details">${detailsHTML}</div>
+                    ${note}
+                    <div class="result-total">Итого: ${formatMoney(result.total)}/год</div>
+                    ${savings}
+                `;
+
+                resultsCards.appendChild(card);
+            });
+
+            // Создаем график сравнения
+            const maxTotal = Math.max(...results.map(r => r.total));
+            results.forEach(result => {
+                const barDiv = document.createElement('div');
+                barDiv.className = 'chart-bar';
+
+                const percentage = (result.total / maxTotal) * 100;
+                const isBest = result === bestResult;
+
+                barDiv.innerHTML = `
+                    <div class="chart-label">
+                        <span>${result.name}</span>
+                        <span>${formatMoney(result.total)}</span>
+                    </div>
+                    <div class="chart-bar-visual" style="width: ${percentage}%; ${isBest ? 'background: linear-gradient(90deg, #4caf50 0%, #45a049 100%);' : ''}">
+                        ${isBest ? '⭐ ЛУЧШИЙ' : ''}
+                    </div>
+                `;
+
+                chartBars.appendChild(barDiv);
+            });
+
+            // Формируем рекомендацию
+            const expensePercent = (results[0].details['Расходы'] ? parseFloat(results[0].details['Расходы'].replace(/[^\d]/g, '')) / income * 100 : 0);
+            let recommendationText = `
+                <h3>🎯 Наша рекомендация: ${bestResult.name}</h3>
+                <p><strong>Почему именно этот режим?</strong></p>
+            `;
+
+            if (bestResult.name.includes('УСН 6%')) {
+                recommendationText += `
+                    <p>✅ У вас небольшие расходы (${expensePercent.toFixed(0)}% от дохода), поэтому УСН 6% оптимальна.</p>
+                    <p>✅ Простой учет - считаете только доходы.</p>
+                    <p>✅ Можете вычесть страховые взносы из налога.</p>
+                `;
+            } else if (bestResult.name.includes('УСН 15%')) {
+                recommendationText += `
+                    <p>✅ У вас значительные расходы (${expensePercent.toFixed(0)}% от дохода), которые можно учесть.</p>
+                    <p>✅ Экономия за счет уменьшения налоговой базы на расходы.</p>
+                    <p>⚠️ Важно: все расходы должны быть подтверждены документами!</p>
+                    <p>📊 <strong>Учтите:</strong> этот режим требует больше работы от бухгалтера (учет расходов, подтверждающие документы, сложнее отчетность). Заложите дополнительные расходы на бухгалтерское обслуживание в бюджет.</p>
+                `;
+            } else if (bestResult.name.includes('АУСН 8%')) {
+                recommendationText += `
+                    <p>✅ Экономия на страховых взносах (не платите ${formatMoney(49500 + (income > 300000 ? (income - 300000) * 0.01 : 0))}/год).</p>
+                    <p>✅ Нулевая отчетность - банк считает всё автоматически.</p>
+                    <p>✅ Простота ведения бизнеса.</p>
+                    <p>⚠️ Важно: работать только безналичными расчетами!</p>
+                `;
+            } else if (bestResult.name.includes('АУСН 20%')) {
+                recommendationText += `
+                    <p>✅ Большие расходы учитываются автоматически.</p>
+                    <p>✅ Экономия на страховых взносах (не платите ${formatMoney(49500 + (income > 300000 ? (income - 300000) * 0.01 : 0))}/год).</p>
+                    <p>✅ Нулевая отчетность.</p>
+                    <p>⚠️ Важно: работать только безналичными расчетами!</p>
+                `;
+            }
+
+            recommendationText += `
+                <p style="margin-top: 20px;"><strong>💰 Экономия в год: ${formatMoney(Math.max(...results.map(r => r.total)) - bestResult.total)}</strong></p>
+                <p style="margin-top: 10px;">⏰ <strong>Не забудьте подать уведомление до 31 декабря 2026!</strong></p>
+            `;
+
+            recommendation.innerHTML = recommendationText;
+
+            // Показываем результаты
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('ru-RU', {
+                style: 'currency',
+                currency: 'RUB',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+    </script>
+
+        </div>
+    </div>
+
+    <script>
+        // Навигация между страницами
+        function showPage(pageId) {
+            // Скрыть все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Показать нужную страницу
+            document.getElementById(pageId).classList.add('active');
+
+            // Прокрутить наверх
+            window.scrollTo(0, 0);
+        }
+
+        
+        function calculate() {
+            const income = parseFloat(document.getElementById('income').value) || 0;
+            const expenses = parseFloat(document.getElementById('expenses').value) || 0;
+            const employees = parseInt(document.getElementById('employees').value) || 0;
+            const form = document.getElementById('form').value;
+            const region = document.getElementById('region').value;
+            const patentCost = parseFloat(document.getElementById('patentCost').value) || 0; // Стоимость патента
+
+            if (income === 0) {
+                alert('Пожалуйста, укажите прогноз дохода!');
+                return;
+            }
+
+            if (expenses > income) {
+                alert('Расходы не могут быть больше доходов!');
+                return;
+            }
+
+            // ЛИМИТЫ УСН 2027
+            const BASE_INCOME_LIMIT = 199350000; // 199.35 млн - базовая ставка
+            const MAX_INCOME_LIMIT = 265800000;  // 265.8 млн - максимум УСН
+            const BASE_EMPLOYEES_LIMIT = 100;    // базовая ставка
+            const MAX_EMPLOYEES_LIMIT = 130;     // максимум УСН
+
+            // Определяем статус налогоплательщика
+            const incomeLimitStatus =
+                income > MAX_INCOME_LIMIT ? 'exceeded' :
+                income > BASE_INCOME_LIMIT ? 'increased' : 'base';
+
+            const employeesLimitStatus =
+                employees > MAX_EMPLOYEES_LIMIT ? 'exceeded' :
+                employees > BASE_EMPLOYEES_LIMIT ? 'increased' : 'base';
+
+            // УСН доступна только если ОБА лимита не превышены
+            const usnAvailable = incomeLimitStatus !== 'exceeded' && employeesLimitStatus !== 'exceeded';
+
+            // Повышенные ставки если ЛЮБОЙ из лимитов в зоне increased
+            const increasedRates = incomeLimitStatus === 'increased' || employeesLimitStatus === 'increased';
+
+            // Определяем ставки УСН
+            const usn6Rate = increasedRates ? 0.08 : 0.06;
+            const usn15Rate = increasedRates ? 0.20 : 0.15;
+
+            // Расчет страховых взносов для ИП
+            const fixedContributions = 49500;
+            const additionalContributions = income > 300000 ? (income - 300000) * 0.01 : 0;
+            const maxContributions = 277571;
+            const totalContributions = form === 'ip' ? Math.min(fixedContributions + additionalContributions, maxContributions) : 0;
+
+            // УСН "Доходы" (6% или 8%)
+            const usn6Tax = income * usn6Rate;
+            const usn6Deduction = form === 'ip' ? (employees === 0 ? Math.min(totalContributions, usn6Tax) : Math.min(totalContributions, usn6Tax * 0.5)) : 0;
+            const usn6Total = usn6Tax - usn6Deduction + totalContributions;
+
+            // УСН "Доходы минус расходы" (15% или 20%)
+            // ВАЖНО: Страховые взносы включаются в расходы!
+            const taxableBase15 = income - expenses - totalContributions;
+            const usn15Tax = taxableBase15 * usn15Rate;
+            const minTax = income * 0.01;
+            const usn15FinalTax = Math.max(usn15Tax, minTax);
+            const usn15Total = usn15FinalTax + totalContributions;
+
+            // АУСН 8%
+            const ausn8Tax = income * 0.08;
+            const ausn8Total = ausn8Tax;
+
+            // АУСН 20%
+            const ausn20Tax = taxableBase15 * 0.20;
+            const ausn20Total = ausn20Tax;
+
+            // Проверка доступности АУСН
+            const ausnAvailable = ['moscow', 'mo', 'kaluzhskaya', 'tatarstan'].includes(region) && income <= 60000000 && employees <= 5;
+
+            // Собираем предупреждения
+            const warnings = [];
+
+            // Предупреждение об НДС
+            if (income > 60000000) {
+                warnings.push({
+                    type: 'info',
+                    text: `📊 ВНИМАНИЕ: Ваш прогноз дохода на 2027 год ${formatMoney(income)} превышает 60 млн руб. Если этот доход реализуется, то в 2028 году вам нужно будет платить НДС на УСН (5% или 7%). Калькулятор показывает варианты С НДС и БЕЗ НДС для сравнения.`
+                });
+            }
+
+            if (!usnAvailable) {
+                if (income > MAX_INCOME_LIMIT) {
+                    warnings.push({
+                        type: 'danger',
+                        text: `🚨 КРИТИЧНО: Ваш доход ${formatMoney(income)} превышает максимальный лимит УСН (${formatMoney(MAX_INCOME_LIMIT)}). УСН недоступна! Вам подходит только ОСН (общая система налогообложения).`
+                    });
+                }
+                if (employees > MAX_EMPLOYEES_LIMIT) {
+                    warnings.push({
+                        type: 'danger',
+                        text: `🚨 КРИТИЧНО: Количество сотрудников ${employees} превышает максимальный лимит УСН (${MAX_EMPLOYEES_LIMIT}). УСН недоступна! Вам подходит только ОСН.`
+                    });
+                }
+            } else if (increasedRates) {
+                if (incomeLimitStatus === 'increased') {
+                    warnings.push({
+                        type: 'warning',
+                        text: `⚠️ ВАЖНО: Ваш доход ${formatMoney(income)} в зоне ПОВЫШЕННЫХ ставок УСН (от ${formatMoney(BASE_INCOME_LIMIT)} до ${formatMoney(MAX_INCOME_LIMIT)}). Ставки: ${usn6Rate * 100}% вместо 6%, ${usn15Rate * 100}% вместо 15%.`
+                    });
+                }
+                if (employeesLimitStatus === 'increased') {
+                    warnings.push({
+                        type: 'warning',
+                        text: `⚠️ ВАЖНО: Количество сотрудников ${employees} в зоне ПОВЫШЕННЫХ ставок УСН (от ${BASE_EMPLOYEES_LIMIT} до ${MAX_EMPLOYEES_LIMIT}). Ставки: ${usn6Rate * 100}% вместо 6%, ${usn15Rate * 100}% вместо 15%.`
+                    });
+                }
+            } else {
+                // Проверка близости к базовому лимиту (90-100%)
+                const incomePercent = (income / BASE_INCOME_LIMIT) * 100;
+                if (incomePercent >= 90) {
+                    warnings.push({
+                        type: 'info',
+                        text: `📊 ВНИМАНИЕ: Ваш доход составляет ${incomePercent.toFixed(1)}% от базового лимита УСН. При превышении ${formatMoney(BASE_INCOME_LIMIT)} ставки вырастут до ${usn6Rate === 0.06 ? '8%' : '8%'} и ${usn15Rate === 0.15 ? '20%' : '20%'}. Планируйте с запасом!`
+                    });
+                }
+
+                const employeesPercent = (employees / BASE_EMPLOYEES_LIMIT) * 100;
+                if (employeesPercent >= 90 && employees > 0) {
+                    warnings.push({
+                        type: 'info',
+                        text: `📊 ВНИМАНИЕ: У вас ${employees} сотрудников (${employeesPercent.toFixed(0)}% от базового лимита). При превышении ${BASE_EMPLOYEES_LIMIT} человек ставки УСН вырастут.`
+                    });
+                }
+            }
+
+            const results = [];
+
+            // Добавляем УСН "Доходы"
+            if (usnAvailable) {
+                const rateName = usn6Rate === 0.06 ? '6%' : '8% ⚠️';
+                results.push({
+                    name: `УСН "Доходы" ${rateName}`,
+                    tax: usn6Tax,
+                    contributions: totalContributions,
+                    deduction: usn6Deduction,
+                    total: usn6Total,
+                    details: {
+                        [`Налог начислен (${usn6Rate * 100}% от дохода)`]: formatMoney(usn6Tax),
+                        'Вычет страховых взносов': `−${formatMoney(usn6Deduction)}`,
+                        'Налог к уплате после вычета': formatMoney(usn6Tax - usn6Deduction),
+                        'Страховые взносы к уплате': `+${formatMoney(totalContributions)}`,
+                        'Итого всего к уплате': formatMoney(usn6Total)
+                    },
+                    note: increasedRates ? '⚠️ Повышенная ставка из-за превышения базового лимита' : null
+                });
+            }
+
+            // Добавляем УСН "Доходы минус расходы"
+            if (usnAvailable) {
+                const rateName = usn15Rate === 0.15 ? '15%' : '20% ⚠️';
+                results.push({
+                    name: `УСН "Доходы минус расходы" ${rateName}`,
+                    tax: usn15FinalTax,
+                    contributions: totalContributions,
+                    deduction: 0,
+                    total: usn15Total,
+                    details: {
+                        'Доход': formatMoney(income),
+                        'Расходы': formatMoney(expenses),
+                        'База (доход-расход)': formatMoney(taxableBase15),
+                        [`Налог (${usn15Rate * 100}% от базы)`]: formatMoney(usn15Tax),
+                        'Минимальный налог (1%)': formatMoney(minTax),
+                        'Налог к уплате': formatMoney(usn15FinalTax),
+                        'Страховые взносы': formatMoney(totalContributions),
+                        'Итого к уплате': formatMoney(usn15Total)
+                    },
+                    note: increasedRates ? '⚠️ Повышенная ставка из-за превышения базового лимита' : null
+                });
+            }
+
+            // Добавляем варианты с НДС (всегда показываем для информации)
+            if (usnAvailable) {
+                // НДС для УСН "Доходы" - 5%
+                const vat6 = income * 0.05;
+                const usn6TotalWithVAT = usn6Total + vat6;
+                const rateName6 = usn6Rate === 0.06 ? '6%' : '8% ⚠️';
+
+                results.push({
+                    name: `УСН "Доходы" ${rateName6} + НДС 5% 🚨`,
+                    tax: usn6Tax,
+                    contributions: totalContributions,
+                    deduction: usn6Deduction,
+                    total: usn6TotalWithVAT,
+                    details: {
+                        [`Налог УСН начислен (${usn6Rate * 100}% от дохода)`]: formatMoney(usn6Tax),
+                        'Вычет страховых взносов': `−${formatMoney(usn6Deduction)}`,
+                        'Налог УСН к уплате': formatMoney(usn6Tax - usn6Deduction),
+                        'Страховые взносы к уплате': `+${formatMoney(totalContributions)}`,
+                        '🚨 НДС (5% от дохода)': `+${formatMoney(vat6)}`,
+                        'Итого всего к уплате': formatMoney(usn6TotalWithVAT)
+                    },
+                    note: `⚠️ НДС применяется если ваш доход за 2026 год превысил 60 млн руб. НДС 5% - специальная ставка для УСН (общая ставка НДС - 22%).${increasedRates ? ' ⚠️ Повышенная ставка УСН.' : ''}`
+                });
+
+                // НДС для УСН "Доходы минус расходы" - 7%
+                const vat15 = income * 0.07;  // НДС считается от дохода, не от базы!
+                const usn15TotalWithVAT = usn15Total + vat15;
+                const rateName15 = usn15Rate === 0.15 ? '15%' : '20% ⚠️';
+
+                results.push({
+                    name: `УСН "Доходы минус расходы" ${rateName15} + НДС 7% 🚨`,
+                    tax: usn15FinalTax,
+                    contributions: totalContributions,
+                    deduction: 0,
+                    total: usn15TotalWithVAT,
+                    details: {
+                        'Доход': formatMoney(income),
+                        'Расходы': formatMoney(expenses),
+                        'База (доход-расход)': formatMoney(taxableBase15),
+                        [`Налог УСН (${usn15Rate * 100}% от базы)`]: formatMoney(usn15Tax),
+                        'Минимальный налог (1%)': formatMoney(minTax),
+                        'Налог УСН к уплате': formatMoney(usn15FinalTax),
+                        'Страховые взносы': formatMoney(totalContributions),
+                        '🚨 НДС (7% от дохода)': formatMoney(vat15),
+                        'Итого к уплате': formatMoney(usn15TotalWithVAT)
+                    },
+                    note: `⚠️ НДС применяется если ваш доход за 2026 год превысил 60 млн руб. НДС 7% - специальная ставка для УСН (общая ставка НДС - 22%).${increasedRates ? ' ⚠️ Повышенная ставка УСН.' : ''}`
+                });
+            }
+
+            // Добавляем АУСН 8%
+            if (ausnAvailable) {
+                results.push({
+                    name: 'АУСН 8% (Доходы)',
+                    tax: ausn8Tax,
+                    contributions: 0,
+                    deduction: 0,
+                    total: ausn8Total,
+                    details: {
+                        'Налог (8% от дохода)': formatMoney(ausn8Tax),
+                        'Страховые взносы': '0 ₽ (не платятся)',
+                        'Итого к уплате': formatMoney(ausn8Total)
+                    },
+                    note: '✨ Без страховых взносов и отчетности!'
+                });
+            }
+
+            // Добавляем АУСН 20%
+            if (ausnAvailable) {
+                results.push({
+                    name: 'АУСН 20% (Доходы минус расходы)',
+                    tax: ausn20Tax,
+                    contributions: 0,
+                    deduction: 0,
+                    total: ausn20Total,
+                    details: {
+                        'База (доход-расход)': formatMoney(taxableBase15),
+                        'Налог (20% от базы)': formatMoney(ausn20Tax),
+                        'Страховые взносы': '0 ₽ (не платятся)',
+                        'Итого к уплате': formatMoney(ausn20Total)
+                    },
+                    note: '✨ Без страховых взносов и отчетности!'
+                });
+            }
+
+            // Добавляем Патент (если указана стоимость)
+            if (patentCost > 0) {
+                const patentTotal = patentCost + totalContributions;
+
+                results.push({
+                    name: 'Патент 📌',
+                    tax: patentCost,
+                    contributions: totalContributions,
+                    deduction: 0,
+                    total: patentTotal,
+                    details: {
+                        'Стоимость патента': formatMoney(patentCost),
+                        'Страховые взносы': formatMoney(totalContributions),
+                        'Итого к уплате': formatMoney(patentTotal)
+                    },
+                    note: '📌 Доступен для определенных видов деятельности. Лимиты: доход до 60 млн руб, до 15 сотрудников.'
+                });
+            }
+
+            // Находим лучший вариант
+            const bestResult = results.length > 0 ? results.reduce((min, r) => r.total < min.total ? r : min, results[0]) : null;
+
+            // Отображаем результаты
+            displayResults(results, bestResult, income, warnings, usnAvailable);
+        }
+
+        function displayResults(results, bestResult, income, warnings, usnAvailable) {
+            const resultsDiv = document.getElementById('results');
+            const resultsCards = document.getElementById('resultsCards');
+            const chartBars = document.getElementById('chartBars');
+            const recommendation = document.getElementById('recommendation');
+
+            // Очищаем предыдущие результаты
+            resultsCards.innerHTML = '';
+            chartBars.innerHTML = '';
+            recommendation.innerHTML = '';
+
+            // Показываем блок с предупреждениями (если есть)
+            if (warnings.length > 0) {
+                const warningsBlock = document.createElement('div');
+                warningsBlock.style.marginBottom = '20px';
+
+                warnings.forEach(warning => {
+                    const warningDiv = document.createElement('div');
+                    warningDiv.style.padding = '15px';
+                    warningDiv.style.borderRadius = '10px';
+                    warningDiv.style.marginBottom = '10px';
+                    warningDiv.style.fontWeight = '500';
+                    warningDiv.style.lineHeight = '1.5';
+
+                    if (warning.type === 'danger') {
+                        warningDiv.style.background = '#ffebee';
+                        warningDiv.style.color = '#c62828';
+                        warningDiv.style.border = '2px solid #ef5350';
+                    } else if (warning.type === 'warning') {
+                        warningDiv.style.background = '#fff3e0';
+                        warningDiv.style.color = '#e65100';
+                        warningDiv.style.border = '2px solid #ff9800';
+                    } else {
+                        warningDiv.style.background = '#e3f2fd';
+                        warningDiv.style.color = '#1565c0';
+                        warningDiv.style.border = '2px solid #42a5f5';
+                    }
+
+                    warningDiv.textContent = warning.text;
+                    warningsBlock.appendChild(warningDiv);
+                });
+
+                resultsCards.appendChild(warningsBlock);
+            }
+
+            // Если УСН недоступна - показываем сообщение
+            if (!usnAvailable) {
+                const noUsnMessage = document.createElement('div');
+                noUsnMessage.style.padding = '30px';
+                noUsnMessage.style.background = '#ffebee';
+                noUsnMessage.style.borderRadius = '15px';
+                noUsnMessage.style.textAlign = 'center';
+                noUsnMessage.style.marginTop = '20px';
+                noUsnMessage.innerHTML = `
+                    <h3 style="color: #c62828; margin-bottom: 15px;">❌ УСН недоступна для ваших параметров</h3>
+                    <p style="color: #666; font-size: 16px; line-height: 1.6;">
+                        Вы превысили максимальные лимиты упрощенной системы налогообложения.<br>
+                        Вам необходимо работать на <strong>ОСН (общей системе налогообложения)</strong>.<br><br>
+                        <strong>Рекомендация:</strong> Обратитесь к бухгалтеру для расчета налогов на ОСН.
+                    </p>
+                `;
+                resultsCards.appendChild(noUsnMessage);
+                resultsDiv.classList.add('show');
+                return; // Прекращаем выполнение, т.к. нечего показывать
+            }
+
+            // Информационное сообщение о дополнительных условиях
+            const infoMessage = document.createElement('div');
+            infoMessage.style.padding = '20px';
+            infoMessage.style.background = '#e3f2fd';
+            infoMessage.style.borderRadius = '10px';
+            infoMessage.style.marginBottom = '20px';
+            infoMessage.style.border = '2px solid #2196f3';
+            infoMessage.innerHTML = `
+                <div style="font-size: 15px; line-height: 1.6; color: #1565c0;">
+                    <strong>ℹ️ ВАЖНО:</strong> Калькулятор рассчитывает налоги по <strong>стандартным федеральным ставкам</strong> (6% и 15%).<br><br>
+                    <strong>Дополнительно проверьте:</strong><br>
+                    • <strong>Региональные льготы:</strong> В вашем регионе могут быть доступны пониженные ставки УСН (1-5% вместо 6%) для определенных видов деятельности.<br>
+                    • <strong>Отраслевые требования:</strong> Для некоторых отраслей (общепит, производство и др.) могут быть дополнительные условия (зарплата не ниже среднеотраслевой, доля дохода от основной деятельности и т.д.).<br>
+                    • <strong>НДС на УСН:</strong> В определенных случаях к УСН может добавиться НДС. Уточните условия для вашей отрасли.<br><br>
+                    <strong>Рекомендация:</strong> Проконсультируйтесь с бухгалтером для точного расчета с учетом всех региональных и отраслевых особенностей.
+                </div>
+            `;
+            resultsCards.appendChild(infoMessage);
+
+            // Создаем карточки результатов
+            results.forEach(result => {
+                const card = document.createElement('div');
+                card.className = 'result-card' + (result === bestResult ? ' best' : '');
+
+                let detailsHTML = '';
+                for (const [key, value] of Object.entries(result.details)) {
+                    detailsHTML += `<div class="result-item"><strong>${key}:</strong> ${value}</div>`;
+                }
+
+                const savings = result === bestResult ? '' : `<div class="result-savings">Переплата: +${formatMoney(result.total - bestResult.total)}</div>`;
+                const note = result.note ? `<div style="margin-top: 10px; color: #667eea; font-weight: bold;">${result.note}</div>` : '';
+
+                card.innerHTML = `
+                    <div class="result-title">${result.name}</div>
+                    <div class="result-details">${detailsHTML}</div>
+                    ${note}
+                    <div class="result-total">Итого: ${formatMoney(result.total)}/год</div>
+                    ${savings}
+                `;
+
+                resultsCards.appendChild(card);
+            });
+
+            // Создаем график сравнения
+            const maxTotal = Math.max(...results.map(r => r.total));
+            results.forEach(result => {
+                const barDiv = document.createElement('div');
+                barDiv.className = 'chart-bar';
+
+                const percentage = (result.total / maxTotal) * 100;
+                const isBest = result === bestResult;
+
+                barDiv.innerHTML = `
+                    <div class="chart-label">
+                        <span>${result.name}</span>
+                        <span>${formatMoney(result.total)}</span>
+                    </div>
+                    <div class="chart-bar-visual" style="width: ${percentage}%; ${isBest ? 'background: linear-gradient(90deg, #4caf50 0%, #45a049 100%);' : ''}">
+                        ${isBest ? '⭐ ЛУЧШИЙ' : ''}
+                    </div>
+                `;
+
+                chartBars.appendChild(barDiv);
+            });
+
+            // Формируем рекомендацию
+            const expensePercent = (results[0].details['Расходы'] ? parseFloat(results[0].details['Расходы'].replace(/[^\d]/g, '')) / income * 100 : 0);
+            let recommendationText = `
+                <h3>🎯 Наша рекомендация: ${bestResult.name}</h3>
+                <p><strong>Почему именно этот режим?</strong></p>
+            `;
+
+            if (bestResult.name.includes('УСН 6%')) {
+                recommendationText += `
+                    <p>✅ У вас небольшие расходы (${expensePercent.toFixed(0)}% от дохода), поэтому УСН 6% оптимальна.</p>
+                    <p>✅ Простой учет - считаете только доходы.</p>
+                    <p>✅ Можете вычесть страховые взносы из налога.</p>
+                `;
+            } else if (bestResult.name.includes('УСН 15%')) {
+                recommendationText += `
+                    <p>✅ У вас значительные расходы (${expensePercent.toFixed(0)}% от дохода), которые можно учесть.</p>
+                    <p>✅ Экономия за счет уменьшения налоговой базы на расходы.</p>
+                    <p>⚠️ Важно: все расходы должны быть подтверждены документами!</p>
+                    <p>📊 <strong>Учтите:</strong> этот режим требует больше работы от бухгалтера (учет расходов, подтверждающие документы, сложнее отчетность). Заложите дополнительные расходы на бухгалтерское обслуживание в бюджет.</p>
+                `;
+            } else if (bestResult.name.includes('АУСН 8%')) {
+                recommendationText += `
+                    <p>✅ Экономия на страховых взносах (не платите ${formatMoney(49500 + (income > 300000 ? (income - 300000) * 0.01 : 0))}/год).</p>
+                    <p>✅ Нулевая отчетность - банк считает всё автоматически.</p>
+                    <p>✅ Простота ведения бизнеса.</p>
+                    <p>⚠️ Важно: работать только безналичными расчетами!</p>
+                `;
+            } else if (bestResult.name.includes('АУСН 20%')) {
+                recommendationText += `
+                    <p>✅ Большие расходы учитываются автоматически.</p>
+                    <p>✅ Экономия на страховых взносах (не платите ${formatMoney(49500 + (income > 300000 ? (income - 300000) * 0.01 : 0))}/год).</p>
+                    <p>✅ Нулевая отчетность.</p>
+                    <p>⚠️ Важно: работать только безналичными расчетами!</p>
+                `;
+            }
+
+            recommendationText += `
+                <p style="margin-top: 20px;"><strong>💰 Экономия в год: ${formatMoney(Math.max(...results.map(r => r.total)) - bestResult.total)}</strong></p>
+                <p style="margin-top: 10px;">⏰ <strong>Не забудьте подать уведомление до 31 декабря 2026!</strong></p>
+            `;
+
+            recommendation.innerHTML = recommendationText;
+
+            // Показываем результаты
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('ru-RU', {
+                style: 'currency',
+                currency: 'RUB',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+    
+    </script>
+</body>
+</html>
