@@ -810,7 +810,7 @@
 
 /* ========================================
    УНИВЕРСАЛЬНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ
-   Перекрывает ВСЕ стили выше
+   ИСПРАВЛЕНИЕ: убираем вложенные padding'и!
    ======================================== */
 @media screen and (max-width: 768px) {
     /* Убираем все боковые отступы */
@@ -818,20 +818,34 @@
         max-width: 100vw !important;
     }
 
-    html, body {
+    html {
         width: 100% !important;
         max-width: 100% !important;
         overflow-x: hidden !important;
-        padding: 0 !important;
         margin: 0 !important;
-        font-size: 15px !important;
+        padding: 0 !important;
     }
 
-    /* ВСЕ контейнеры на 100% ширины - МАКСИМАЛЬНО АГРЕССИВНО */
+    /* Body - ТОЛЬКО минимальный padding 5px от краёв экрана */
+    body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        padding: 0 5px !important;
+        margin: 0 !important;
+        font-size: 15px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* ВСЕ контейнеры и элементы - БЕЗ боковых padding! */
     .container,
     .welcome-container,
     .page-container,
     .content-section,
+    .header,
+    .card,
+    .regime-card,
+    .section,
     div.container,
     div.welcome-container,
     div[class*="container"],
@@ -839,29 +853,46 @@
     article,
     main,
     #guide,
-    #guide *,
+    #guide > *,
+    #guide .container,
+    #guide .header,
+    #guide .card,
+    #guide .regime-card,
     #calculator,
-    #calculator *,
+    #calculator > *,
     #instructions,
-    #instructions * {
+    #instructions > * {
         max-width: 100% !important;
         width: 100% !important;
         min-width: 0 !important;
-        padding-left: 10px !important;
-        padding-right: 10px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
         margin-left: 0 !important;
         margin-right: 0 !important;
-        margin: 0 !important;
         border-radius: 0 !important;
         box-sizing: border-box !important;
     }
 
-    /* Восстанавливаем только вертикальные отступы */
+    /* Только вертикальные отступы для контейнеров */
     .container,
     .welcome-container,
-    .page-container {
-        padding-top: 15px !important;
-        padding-bottom: 15px !important;
+    .page-container,
+    .header,
+    .card,
+    .regime-card {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    /* Небольшой padding для текста внутри карточек - для читаемости */
+    .card p,
+    .card li,
+    .card h3,
+    .regime-card p,
+    .regime-card li,
+    .regime-card h3 {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
     }
 
     /* Заголовки и текст */
