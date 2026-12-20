@@ -882,6 +882,48 @@
         font-size: 16px !important; /* Отключает автозум на iOS */
         box-sizing: border-box !important;
     }
+
+    /* ===================================
+       СПЕЦИАЛЬНО ДЛЯ ГАЙДА
+       Перекрывает вложенные контейнеры
+       =================================== */
+    #guide,
+    #guide .page,
+    #guide .container,
+    #guide .page-container,
+    #guide .content-section,
+    #guide .header,
+    #guide .section,
+    #guide div[class*="container"] {
+        max-width: 100vw !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        box-sizing: border-box !important;
+        border-radius: 0 !important;
+    }
+
+    /* Таблицы в гайде */
+    #guide table {
+        width: 100% !important;
+        font-size: 12px !important;
+    }
+
+    /* SVG в гайде */
+    #guide svg {
+        max-width: 100% !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Карточки режимов в гайде */
+    #guide .regime-card,
+    #guide .card {
+        margin: 10px 0 !important;
+        padding: 10px !important;
+    }
 }
 
 </style>
