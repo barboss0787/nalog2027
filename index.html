@@ -807,7 +807,83 @@
             font-family: 'Courier New', monospace;
             font-size: 1.1em;
         }
-    
+
+/* ========================================
+   УНИВЕРСАЛЬНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ
+   Перекрывает ВСЕ стили выше
+   ======================================== */
+@media screen and (max-width: 768px) {
+    /* Убираем все боковые отступы */
+    body {
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 15px !important;
+    }
+
+    /* ВСЕ контейнеры на 100% ширины */
+    .container,
+    .welcome-container,
+    .page-container,
+    div[class*="container"],
+    section,
+    article {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 15px 10px !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Заголовки и текст */
+    h1 { font-size: 24px !important; }
+    h2 { font-size: 20px !important; }
+    h3 { font-size: 18px !important; }
+    p, li { font-size: 15px !important; }
+
+    /* Таблицы на всю ширину со скроллом */
+    table {
+        width: 100% !important;
+        display: block !important;
+        overflow-x: auto !important;
+        font-size: 13px !important;
+    }
+
+    /* SVG диаграммы адаптивные */
+    svg {
+        max-width: 100% !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Карточки на всю ширину */
+    .card,
+    .regime-card,
+    .result-card,
+    .alert {
+        margin: 10px 0 !important;
+        padding: 15px !important;
+        border-radius: 8px !important;
+    }
+
+    /* Кнопки на всю ширину */
+    button,
+    .nav-button,
+    .back-button {
+        width: 100% !important;
+        margin: 8px 0 !important;
+    }
+
+    /* Инпуты на всю ширину */
+    input,
+    select,
+    textarea {
+        width: 100% !important;
+        font-size: 16px !important; /* Отключает автозум на iOS */
+        box-sizing: border-box !important;
+    }
+}
+
 </style>
 </head>
 <body>
